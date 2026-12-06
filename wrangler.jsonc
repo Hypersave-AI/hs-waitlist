@@ -42,5 +42,15 @@
   {
    "name": "EMAIL"
   }
+ ],
+ "routes": [
+  {
+   "pattern": "hypersave.io",
+   "custom_domain": true
+  },
+  {
+   "pattern": "www.hypersave.io",
+   "custom_domain": true
+  }
  ]
 }

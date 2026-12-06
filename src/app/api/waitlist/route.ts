@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import nodemailer from "nodemailer"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
 
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
@@ -50,10 +50,21 @@ function isFilledHoneypot(value: unknown): boolean {
     return typeof value === "string" && value.trim().length > 0
 }
 
+type CfEnv = {
+    EMAIL: { send(msg: { from: string; to: string; replyTo?: string; subject: string; html?: string; text?: string }): Promise<unknown> }
+    LIMIT_WAITLIST?: { limit(opts: { key: string }): Promise<{ success: boolean }> }
+}
+
+async function limited(env: CfEnv, ip: string): Promise<boolean> {
+    if (env.LIMIT_WAITLIST) return !(await env.LIMIT_WAITLIST.limit({ key: `waitlist:${ip}` })).success
+    return isRateLimited(ip)
+}
+
 export async function POST(req: Request) {
     try {
+        const { env } = await getCloudflareContext({ async: true }) as unknown as { env: CfEnv }
         const ip = getClientIp(req)
-        if (isRateLimited(ip)) {
+        if (await limited(env, ip)) {
             return NextResponse.json(
                 { error: "Too many requests. Try again later." },
                 { status: 429, headers: { "Retry-After": "3600" } },
@@ -75,20 +86,11 @@ export async function POST(req: Request) {
         }
 
         const safeEmail = escapeHtml(email)
-
-        const transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST,
-            port: Number(process.env.SMTP_PORT),
-            secure: false,
-            auth: {
-                user: process.env.SMTP_USER,
-                pass: process.env.SMTP_PASS,
-            },
-        })
+        const from = process.env.MAIL_FROM || "contact@hypersave.io"
 
         // 1. Send confirmation to the user - Refined & Branded Template
         const userMailOptions = {
-            from: `"Hypersave" <${process.env.SMTP_USER}>`,
+            from: `Hypersave <${from}>`,
             to: email,
             subject: "You're in. Welcome to the Memory Layer.",
             text: `Welcome to Hypersave. We've added ${email} to our waitlist. You'll be notified as soon as early access is available.`,
@@ -144,15 +146,16 @@ export async function POST(req: Request) {
 
         // 2. Send notification to the team
         const adminMailOptions = {
-            from: `"Waitlist Bot" <${process.env.SMTP_USER}>`,
+            from: `Hypersave Waitlist <${from}>`,
+            replyTo: email,
             to: process.env.CONTACT_EMAIL || "contact@hypersave.io",
             subject: "New Waitlist Signup!",
             text: `New signup: ${email}`,
         }
 
         await Promise.all([
-            transporter.sendMail(userMailOptions),
-            transporter.sendMail(adminMailOptions),
+            env.EMAIL.send(userMailOptions),
+            env.EMAIL.send(adminMailOptions),
         ])
 
         return NextResponse.json({ success: true })

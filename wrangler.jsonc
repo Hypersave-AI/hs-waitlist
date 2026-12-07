@@ -1,0 +1,56 @@
+{
+ "$schema": "node_modules/wrangler/config-schema.json",
+ "name": "hs-waitlist",
+ "main": "cf-worker.js",
+ "compatibility_date": "2026-12-01",
+ "compatibility_flags": [
+  "nodejs_compat",
+  "global_fetch_strictly_public"
+ ],
+ "assets": {
+  "directory": ".open-next/assets",
+  "binding": "ASSETS"
+ },
+ "services": [
+  {
+   "binding": "WORKER_SELF_REFERENCE",
+   "service": "hs-waitlist"
+  }
+ ],
+ "images": {
+  "binding": "IMAGES"
+ },
+ "vars": {
+  "REDIRECTS": {}
+ },
+ "observability": {
+  "enabled": true
+ },
+ "workers_dev": true,
+ "preview_urls": false,
+ "ratelimits": [
+  {
+   "name": "LIMIT_WAITLIST",
+   "namespace_id": "4101",
+   "simple": {
+    "limit": 5,
+    "period": 60
+   }
+  }
+ ],
+ "send_email": [
+  {
+   "name": "EMAIL"
+  }
+ ],
+ "routes": [
+  {
+   "pattern": "hypersave.io",
+   "custom_domain": true
+  },
+  {
+   "pattern": "www.hypersave.io",
+   "custom_domain": true
+  }
+ ]
+}

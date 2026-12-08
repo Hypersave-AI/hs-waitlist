@@ -65,7 +65,7 @@ const USE_CASES = [
     },
     {
         title: "Your own second brain",
-        body: "Save everything — notes, links, videos, files — and recall any of it in plain language, with cited answers you can trust.",
+        body: "Save everything — notes, links, videos, files — and recall any of it in plain language, with answers checked against what you saved.",
     },
 ]
 
@@ -173,7 +173,7 @@ export default function Home() {
                 <Container>
                     <div className="grid grid-cols-1 divide-y divide-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                         {[
-                            { v: "86%", l: "LoCoMo — state-of-the-art recall" },
+                            { v: "EU-hosted", l: "stored on AWS in Stockholm" },
                             { v: "2 calls", l: "save it, then ask in plain language" },
                             { v: "Any model", l: "OpenAI, Claude, Gemini & beyond" },
                         ].map((s) => (
@@ -334,14 +334,14 @@ export default function Home() {
                                 </span>
                                 <h3 className="mt-4 font-display text-3xl text-zinc-950">The Hypersave API</h3>
                                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-500">
-                                    Add memory to your app or agent in two calls. REST, TypeScript &
-                                    Python SDKs, and an MCP server with 13 tools.
+                                    Add memory to your app or agent in two calls. REST, a TypeScript
+                                    SDK (Python coming soon), and an MCP server with 13 tools.
                                 </p>
                                 <div className="mt-7 grid grid-cols-3 gap-3">
                                     {[
-                                        { v: "< 8s", l: "verified answers" },
+                                        { v: "2", l: "calls to start" },
                                         { v: "13", l: "MCP tools" },
-                                        { v: "86%", l: "recall" },
+                                        { v: "REST", l: "+ TypeScript SDK" },
                                     ].map((s) => (
                                         <div key={s.l} className="rounded-xl border border-zinc-200 bg-white p-3 text-center">
                                             <div className="text-lg font-semibold text-zinc-950">{s.v}</div>
@@ -411,9 +411,9 @@ export default function Home() {
                     <Reveal delay={0.1}>
                         <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-5 sm:flex-row">
                             <p className="text-sm text-zinc-600">
-                                <span className="font-semibold text-zinc-950">86% on LoCoMo</span> —
-                                state-of-the-art long-context recall, with memory sectors that decay
-                                like yours.
+                                <span className="font-semibold text-zinc-950">A public benchmark harness is coming.</span>{" "}
+                                Until it&apos;s out, we won&apos;t quote a headline number you can&apos;t
+                                reproduce yourself.
                             </p>
                             <Button href="/features" variant="ghost" arrow>
                                 Explore the cognitive features
@@ -466,17 +466,17 @@ function CodeCard() {
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="ml-3 font-mono text-[11px] text-zinc-500">hypersave · shell</span>
+                <span className="ml-3 font-mono text-[11px] text-zinc-500">hypersave · api</span>
             </div>
             <div className="space-y-4 p-5 font-mono text-[12.5px] leading-relaxed text-zinc-300">
                 <div>
-                    <span className="text-accent-bright">$</span> hypersave save \
+                    <span className="text-accent-bright">POST</span> /v1/save
                     <br />
                     <span className="pl-3 text-zinc-500">&quot;Shipped v1 to OpenAI as lead engineer&quot;</span>
                 </div>
-                <div className="text-zinc-600">→ saved · 3 facts extracted</div>
+                <div className="text-zinc-600">→ saved · facts extracted</div>
                 <div className="border-t border-white/[0.06] pt-4">
-                    <span className="text-accent-bright">$</span> hypersave ask \
+                    <span className="text-accent-bright">POST</span> /v1/ask
                     <br />
                     <span className="pl-3 text-zinc-500">&quot;where do I work now?&quot;</span>
                 </div>
@@ -484,10 +484,10 @@ function CodeCard() {
                     You currently work at OpenAI as the lead engineer.
                     <div className="mt-2 flex gap-4 text-[11px]">
                         <span className="text-zinc-500">
-                            confidence <span className="text-accent-bright">high</span>
+                            confidence <span className="text-accent-bright">0.9</span>
                         </span>
                         <span className="text-zinc-500">
-                            grounding <span className="text-accent-bright">0.95</span>
+                            sources <span className="text-accent-bright">1</span>
                         </span>
                     </div>
                 </div>

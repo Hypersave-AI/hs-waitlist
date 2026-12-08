@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         title: "Hypersave — Memory for AI that isn't locked to one model",
         description:
             "Portable memory for AI. Bring your data; recall it across every model and app. You own it.",
-        creator: "@hypersave_io",
+        creator: "@HypersaveAI",
     },
     icons: {
         icon: "/favicon.svg",

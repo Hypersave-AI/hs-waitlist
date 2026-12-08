@@ -5,7 +5,7 @@ import { Container, Section, SectionHeading, SectionLabel, Reveal, Button, Pill 
 const CONTROLS = [
     {
         title: "Encrypted everywhere",
-        body: "All traffic uses TLS. The database runs on encrypted storage, and every backup is encrypted with AWS KMS before it is stored.",
+        body: "All traffic uses TLS. The database runs on KMS-encrypted storage, and every backup is encrypted at rest.",
     },
     {
         title: "Isolated per user and namespace",
@@ -17,11 +17,11 @@ const CONTROLS = [
     },
     {
         title: "Resilient by default",
-        body: "Hosted on AWS in Stockholm (eu-north-1). The database is replicated across two availability zones with 14 days of point-in-time recovery, plus nightly encrypted backups.",
+        body: "Hosted on AWS in Stockholm (eu-north-1). The database has 14 days of point-in-time recovery, plus encrypted backups taken every hour.",
     },
     {
         title: "You control deletion",
-        body: "Delete a memory, a namespace, or everything with one API call. Full erasure removes the data and revokes pending work for that account.",
+        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and the data is removed permanently.",
     },
     {
         title: "Models under enterprise terms",

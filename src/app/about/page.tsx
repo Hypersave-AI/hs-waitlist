@@ -79,7 +79,7 @@ export default function AboutPage() {
                     <SectionHeading title="One product, deeply." lead="We focus our energy on the memory layer itself — the infrastructure that lets any AI remember, reason and recall like a mind." />
                     <div className="mt-12 grid gap-4 md:grid-cols-3">
                         {[
-                            { k: "Research", v: "Cognitive architectures, decay models and retrieval that beats RAG on long-context recall." },
+                            { k: "Research", v: "Cognitive architectures, decay models and time-aware retrieval over long histories." },
                             { k: "Infrastructure", v: "A production memory platform — API, SDKs and MCP — that scales to multi-tenant agent workloads." },
                             { k: "Applied", v: "Real products built on Hypersave, proving personal intelligence in the wild." },
                         ].map((c, i) => (

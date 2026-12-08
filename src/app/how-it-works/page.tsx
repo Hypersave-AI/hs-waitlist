@@ -15,24 +15,22 @@ import {
 const PIPELINE = [
     { n: "01", name: "Validate", desc: "Security check binds every query to its owner — no cross-user leakage." },
     { n: "02", name: "Profile fast-path", desc: "Broad “who am I” questions short-circuit straight to the compiled profile." },
-    { n: "03", name: "HyDE expansion", desc: "A hypothetical answer is generated to widen and sharpen the search vector." },
-    { n: "04", name: "Temporal fast-path", desc: "Strong time-matches (≥ 0.85) return early with the current-truth answer." },
-    { n: "05", name: "Entity & graph routing", desc: "Named entities trigger up to 3-hop traversal across the knowledge graph." },
-    { n: "06", name: "Multi-hop detection", desc: "Nine patterns spot questions that need chained reasoning across facts." },
-    { n: "07", name: "Parallel search ×5", desc: "Facts, triplets, file search, keyword and reminders run concurrently." },
-    { n: "08", name: "RRF fusion", desc: "Reciprocal-rank fusion merges sources with weighted priority." },
-    { n: "09", name: "Reranking", desc: "Cohere rerank v4 (Gemini fallback) floats the strongest evidence up." },
-    { n: "10", name: "Context assembly", desc: "Ten priority-ordered sections are composed into the synthesis prompt." },
-    { n: "11", name: "Synthesis", desc: "Azure OpenAI gpt-5-mini writes the answer from assembled context." },
-    { n: "12", name: "Verification", desc: "Grounding, echo, hedge and type checks gate the answer and score it." },
+    { n: "03", name: "Temporal fast-path", desc: "Strong time-matches (≥ 0.85) return early with the current-truth answer." },
+    { n: "04", name: "Entity & graph routing", desc: "Named entities trigger multi-hop traversal across the knowledge graph." },
+    { n: "05", name: "Multi-hop detection", desc: "Spots questions that need chained reasoning across several facts." },
+    { n: "06", name: "Parallel search", desc: "Facts, graph triplets, keyword and reminder lookups run concurrently." },
+    { n: "07", name: "RRF fusion", desc: "Reciprocal-rank fusion merges sources with weighted priority." },
+    { n: "08", name: "Context assembly", desc: "Priority-ordered evidence is composed into the synthesis prompt." },
+    { n: "09", name: "Synthesis", desc: "An Azure OpenAI model in the EU data zone writes the answer from that context." },
+    { n: "10", name: "Verification", desc: "Grounding, echo, hedge and type checks gate the answer and score it." },
 ]
 
 const ARCHITECTURE = [
-    { layer: "API", impl: "Hono", note: "160+ endpoints · auth · rate limiting" },
+    { layer: "API", impl: "Hono", note: "REST · auth · rate limiting" },
     { layer: "Memory core", impl: "HypersaveMemory", note: "orchestration & lifecycle" },
-    { layer: "Brain", impl: "Retrieval pipeline", note: "the 12-stage ask path" },
+    { layer: "Brain", impl: "Retrieval pipeline", note: "the 10-stage ask path" },
     { layer: "Services", impl: "Facts · Graph · Temporal · Synapses", note: "specialized cognition" },
-    { layer: "Database", impl: "Convex", note: "51 tables · 7 vector indexes" },
+    { layer: "Database", impl: "Convex", note: "documents · facts · vector indexes" },
 ]
 
 const WORKERS = [
@@ -58,7 +56,7 @@ const HARNESS_PROVES = [
 const PIPELINES = [
     { name: "offline-ci", use: "Deterministic, no network — every PR.", time: "seconds" },
     { name: "quick-prod", use: "Fast production confidence checks.", time: "1–2 min" },
-    { name: "browser-prod", use: "Chromium screenshots of app/docs.", time: "2–4 min" },
+    { name: "browser-prod", use: "Chromium screenshots of platform and docs.", time: "2–4 min" },
     { name: "full-prod", use: "Release gate with MCP + SDK contracts.", time: "3–8 min" },
 ]
 
@@ -74,13 +72,13 @@ export default function HowItWorksPage() {
                     </Reveal>
                     <Reveal delay={0.06}>
                         <h1 className="mt-6 max-w-3xl font-display text-[2.75rem] leading-[1.02] text-zinc-950 md:text-7xl">
-                            From a question to a <span className="text-accent">cited answer</span>.
+                            From a question to a <span className="text-accent">verified answer</span>.
                         </h1>
                     </Reveal>
                     <Reveal delay={0.12}>
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500">
-                            Every <span className="font-mono text-accent">/v1/ask</span> runs a
-                            twelve-stage pipeline. Behind it, a layered architecture and background
+                            Each <span className="font-mono text-accent">/v1/ask</span> can run a
+                            ten-stage pipeline. Behind it, a layered architecture and background
                             workers keep memory sharp — and a launch harness proves it all works.
                         </p>
                     </Reveal>
@@ -92,8 +90,8 @@ export default function HowItWorksPage() {
                 <Container>
                     <SectionLabel index="01 / 04">The ask pipeline</SectionLabel>
                     <SectionHeading
-                        title={<>Twelve stages, <span className="text-accent">one call</span>.</>}
-                        lead="You make a single request. Inside, Hypersave expands, routes, searches in parallel, fuses, reranks, synthesizes — and verifies before it answers."
+                        title={<>Ten stages, <span className="text-accent">one call</span>.</>}
+                        lead="You make a single request. Inside, Hypersave routes, searches in parallel, fuses, synthesizes — and verifies before it answers."
                     />
                     <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3">
                         {PIPELINE.map((p, i) => (

@@ -40,8 +40,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
 ]
 
 const SOCIALS = [
-    { label: "X", href: "https://x.com/hypersave_io" },
-    { label: "Instagram", href: "https://instagram.com/hypersaveai" },
+    { label: "X", href: "https://x.com/HypersaveAI" },
     { label: "GitHub", href: "https://github.com/Hypersave-AI" },
 ]
 

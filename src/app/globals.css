@@ -22,6 +22,7 @@
     --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+    --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
 :root {
@@ -146,4 +147,33 @@ h3,
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* Editorial accent: one italic serif word inside a sans heading */
+.accent-serif {
+    /* Reference the next/font variable directly: it is defined on <body>, not :root */
+    font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Hero entrance: CSS only, so the headline is visible without JavaScript */
+@keyframes hs-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.hs-rise {
+    animation: hs-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle grain for the dark band */
+.grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }

@@ -53,8 +53,8 @@ export function SiteFooter() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/logo.svg" alt="Hypersave" className="h-6 w-auto" />
                         <p className="mt-5 max-w-xs text-sm leading-relaxed text-zinc-500">
-                            Portable memory for AI. Bring your data; recall it across every model and
-                            app. You own it.
+                            Governed memory for AI at work. One memory for every AI tool and agent, with
+                            permissions, citations and deletion built in.
                         </p>
                         <div className="mt-6 flex items-center gap-5">
                             {SOCIALS.map((s) => (
@@ -108,7 +108,7 @@ export function SiteFooter() {
                         &copy; {new Date().getFullYear()} Unite Group Inc. · Hypersave is a product of Unite Group Inc.
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                        Your memory · every model
+                        Governed memory · hosted in the EU
                     </p>
                 </div>
             </div>

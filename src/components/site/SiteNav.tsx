@@ -8,11 +8,11 @@ import { Menu, X, ArrowUpRight } from "lucide-react"
 import { cn } from "../../lib/utils"
 
 const NAV_LINKS = [
-    { label: "Features", href: "/features" },
-    { label: "How it works", href: "/how-it-works" },
+    { label: "Product", href: "/features" },
+    { label: "Security", href: "/security" },
     { label: "Developers", href: "/developers" },
     { label: "Pricing", href: "/pricing" },
-    { label: "About", href: "/about" },
+    { label: "Company", href: "/about" },
 ]
 
 const DOCS_URL = "https://docs.hypersave.io"
@@ -75,6 +75,12 @@ export function SiteNav() {
                     </div>
 
                     <div className="hidden items-center gap-2 lg:flex">
+                        <a
+                            href="mailto:sales@hypersave.io?subject=Hypersave%20for%20our%20company"
+                            className="px-3 text-[13.5px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                        >
+                            Talk to us
+                        </a>
                         <a
                             href={LOGIN_URL}
                             target="_blank"

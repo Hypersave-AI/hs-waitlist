@@ -25,7 +25,7 @@ const CONTROLS = [
     },
     {
         title: "Models under enterprise terms",
-        body: "Memory is processed by Microsoft Azure OpenAI (EU data zone) and Google Vertex AI under their enterprise API terms, which do not use customer data to train models.",
+        body: "Answers are written by Microsoft Azure OpenAI in its EU data zone. Search embeddings, and a fallback model, run on Google Vertex AI's global endpoint, so that processing may happen outside the EU. Both are under enterprise API terms that do not use customer data to train models.",
     },
 ]
 

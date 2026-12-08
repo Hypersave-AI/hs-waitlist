@@ -15,7 +15,7 @@ import {
     Network,
     Search,
     ShieldCheck,
-    GitBranch,
+    Trash2,
 } from "lucide-react"
 import {
     Container,
@@ -59,9 +59,9 @@ const BRAIN_FEATURES = [
 const REASONING = [
     { icon: CalendarClock, name: "Temporal reasoning", desc: "State changes are first-class. “I used to work at Google but now at OpenAI” supersedes the old fact — and queries about “now” return the current truth." },
     { icon: Users, name: "Multi-speaker attribution", desc: "In conversations and transcripts, facts are attributed to the right speaker so memories never get crossed between people." },
-    { icon: Network, name: "Knowledge graph", desc: "Entities and relations are extracted automatically into a graph with multi-hop traversal — three engines behind one unified facade." },
-    { icon: Search, name: "Hybrid search + RRF", desc: "Five searches run in parallel — facts, triplets, files, keyword, reminders — fused with reciprocal-rank fusion and source weighting." },
-    { icon: GitBranch, name: "Cross-encoder reranking", desc: "Top candidates are reranked by Cohere rerank v4 (Gemini fallback) so the most relevant evidence rises before synthesis." },
+    { icon: Network, name: "Knowledge graph", desc: "Entities and relations are extracted automatically into a graph with multi-hop traversal (up to three hops by default)." },
+    { icon: Search, name: "Hybrid search + RRF", desc: "Four searches run in parallel — facts, graph triplets, keyword, reminders — fused with reciprocal-rank fusion and source weighting." },
+    { icon: Trash2, name: "Forget on command", desc: "Delete one memory, a namespace, or everything with one call. Full erasure removes the data and cancels pending work for that account." },
     { icon: ShieldCheck, name: "Answer verification", desc: "Synthesized answers are cross-checked against your facts for grounding — low confidence falls back instead of hallucinating." },
 ]
 

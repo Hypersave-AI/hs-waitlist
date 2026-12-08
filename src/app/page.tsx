@@ -173,7 +173,7 @@ export default function Home() {
                 <Container>
                     <div className="grid grid-cols-1 divide-y divide-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                         {[
-                            { v: "86%", l: "LoCoMo — state-of-the-art recall" },
+                            { v: "Sourced", l: "answers come with the memories behind them" },
                             { v: "2 calls", l: "save it, then ask in plain language" },
                             { v: "Any model", l: "OpenAI, Claude, Gemini & beyond" },
                         ].map((s) => (
@@ -334,14 +334,14 @@ export default function Home() {
                                 </span>
                                 <h3 className="mt-4 font-display text-3xl text-zinc-950">The Hypersave API</h3>
                                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-500">
-                                    Add memory to your app or agent in two calls. REST, TypeScript &
-                                    Python SDKs, and an MCP server with 13 tools.
+                                    Add memory to your app or agent in two calls. REST, a TypeScript
+                                    SDK (Python coming soon), and an MCP server with 13 tools.
                                 </p>
                                 <div className="mt-7 grid grid-cols-3 gap-3">
                                     {[
-                                        { v: "< 8s", l: "verified answers" },
+                                        { v: "2", l: "calls to start" },
                                         { v: "13", l: "MCP tools" },
-                                        { v: "86%", l: "recall" },
+                                        { v: "Sourced", l: "answers" },
                                     ].map((s) => (
                                         <div key={s.l} className="rounded-xl border border-zinc-200 bg-white p-3 text-center">
                                             <div className="text-lg font-semibold text-zinc-950">{s.v}</div>
@@ -411,9 +411,9 @@ export default function Home() {
                     <Reveal delay={0.1}>
                         <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-5 sm:flex-row">
                             <p className="text-sm text-zinc-600">
-                                <span className="font-semibold text-zinc-950">86% on LoCoMo</span> —
-                                state-of-the-art long-context recall, with memory sectors that decay
-                                like yours.
+                                <span className="font-semibold text-zinc-950">Benchmarks you can rerun.</span>{" "}
+                                We&apos;re publishing an open, reproducible benchmark harness — and we
+                                won&apos;t quote a headline number you can&apos;t reproduce.
                             </p>
                             <Button href="/features" variant="ghost" arrow>
                                 Explore the cognitive features

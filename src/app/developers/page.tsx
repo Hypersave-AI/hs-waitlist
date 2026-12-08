@@ -18,43 +18,45 @@ const QUICKSTART: Record<string, string> = {
 curl -X POST https://api.hypersave.io/v1/save \\
   -H "Authorization: Bearer $HYPERSAVE_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{ "content": "Shipped v1 to OpenAI as lead engineer" }'
+  -d '{ "content": "Shipped v1 to OpenAI as lead engineer", "async": false }'
 
 # 2 · Ask a question
 curl -X POST https://api.hypersave.io/v1/ask \\
   -H "Authorization: Bearer $HYPERSAVE_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{ "query": "where do I work now?" }'
-# → { "answer": "...", "confidence": "high", "grounding": 0.95 }`,
+# → { "success": true, "answer": "…", "confidence": <0–1>, "sources": [ … ] }`,
     JavaScript: `import Hypersave from "hypersave";
 
-const hs = new Hypersave({ apiKey: process.env.HYPERSAVE_API_KEY });
+const hs = new Hypersave({ apiKey: process.env.HYPERSAVE_API_KEY! });
 
-// Save anything — async by default
-await hs.save({ content: "Shipped v1 to OpenAI as lead engineer" });
+// Save and wait until it is processed (save() is async by default)
+await hs.saveSync({ content: "Shipped v1 to OpenAI as lead engineer" });
 
-// Ask, with verification on
-const { answer, confidence } = await hs.ask({
-  query: "where do I work now?",
-  verify: true,
-});
+// Ask in plain language
+const { answer, confidence, sources } = await hs.ask("where do I work now?");
 
-if (confidence === "high") console.log(answer);`,
-    Python: `from hypersave import Hypersave
+console.log(answer, confidence, sources.length);`,
+    Python: `# The Python SDK is coming to PyPI soon. Until then, call REST directly.
+import os, requests
 
-hs = Hypersave(api_key=os.environ["HYPERSAVE_API_KEY"])
+API = "https://api.hypersave.io/v1"
+headers = {"Authorization": f"Bearer {os.environ['HYPERSAVE_API_KEY']}"}
 
-# Save anything
-hs.save(content="Shipped v1 to OpenAI as lead engineer")
+# Save and wait until it is processed
+requests.post(f"{API}/save", headers=headers, json={
+    "content": "Shipped v1 to OpenAI as lead engineer", "async": False,
+}).raise_for_status()
 
 # Ask a question
-res = hs.ask(query="where do I work now?", verify=True)
+res = requests.post(f"{API}/ask", headers=headers,
+                    json={"query": "where do I work now?"}).json()
 print(res["answer"], res["confidence"])`,
 }
 
 const INSTALLS = [
-    { icon: Package, title: "TypeScript / JavaScript", cmd: "npm install hypersave", note: "Zero runtime dependencies · strict types · 21 methods." },
-    { icon: Package, title: "Python", cmd: "pip install hypersave", note: "Sync client with the same save / ask / search surface." },
+    { icon: Package, title: "TypeScript / JavaScript", cmd: "npm install hypersave", note: "Zero runtime dependencies · strict types." },
+    { icon: Package, title: "Python", cmd: "Coming soon to PyPI", note: "Use the REST API from Python today: see the Python tab above." },
     { icon: Network, title: "MCP server (for agents)", cmd: "npx -y hypersave-mcp", note: "13 tools over stdio. Drop into Claude Desktop & MCP clients." },
 ]
 
@@ -90,8 +92,8 @@ export default function DevelopersPage() {
                     <Reveal delay={0.12}>
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500">
                             Grab an API key, install a client, and you&apos;re saving and recalling
-                            memory in minutes — over REST, the TypeScript and Python SDKs, or MCP for
-                            agents.
+                            memory in minutes — over REST, the TypeScript SDK, or MCP for agents.
+                            A Python SDK is coming soon.
                         </p>
                     </Reveal>
                     <Reveal delay={0.18}>
@@ -189,7 +191,7 @@ export default function DevelopersPage() {
                                     <h3 className="text-lg font-semibold text-zinc-950">SDK surface</h3>
                                 </div>
                                 <p className="mt-4 text-sm leading-relaxed text-zinc-500">
-                                    The <code className="font-mono text-zinc-700">hypersave</code> package ships 21 typed methods — the essentials:
+                                    The <code className="font-mono text-zinc-700">hypersave</code> package is fully typed — the essentials:
                                 </p>
                                 <div className="mt-6 flex flex-wrap gap-2">
                                     {SDK_METHODS.map((m) => (

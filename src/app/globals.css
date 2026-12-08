@@ -22,7 +22,6 @@
     --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
-    --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
 :root {
@@ -149,15 +148,6 @@ h3,
     }
 }
 
-/* Editorial accent: one italic serif word inside a sans heading */
-.accent-serif {
-    /* Reference the next/font variable directly: it is defined on <body>, not :root */
-    font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-}
-
 /* Hero entrance: CSS only, so the headline is visible without JavaScript */
 @keyframes hs-rise {
     from {
@@ -177,3 +167,75 @@ h3,
 .grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
+
+/* ------------------------------------------------------------------ *
+ * Dark homepage (v3)
+ * ------------------------------------------------------------------ */
+.home-dark ::selection { background: rgba(45, 212, 191, 0.28); color: #fff; }
+
+/* H1 gradient: white fading to grey, like the best dark dev-tool heroes */
+.text-gradient {
+    background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.55) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.text-gradient-teal {
+    background: linear-gradient(90deg, #5eead4 0%, #2dd4bf 45%, #99f6e4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Faint dot grid for dark sections */
+.dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+.line-grid-dark {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+.mask-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent);
+}
+
+/* Product shot tilts in on load (CSS only) */
+@keyframes hs-tilt-in {
+    from { opacity: 0; transform: perspective(2200px) rotateX(18deg) translateY(40px) scale(0.96); }
+    to   { opacity: 1; transform: perspective(2200px) rotateX(0deg) translateY(0) scale(1); }
+}
+.hs-tilt-in {
+    animation: hs-tilt-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: 50% 0%;
+}
+
+/* Top-edge highlight on dark cards */
+.edge-light {
+    position: relative;
+}
+.edge-light::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    pointer-events: none;
+}
+
+/* Vertical ticker for the audit tile */
+@keyframes hs-ticker {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+}
+.hs-ticker { animation: hs-ticker 18s linear infinite; }
+
+/* Pulsing location dot */
+@keyframes hs-ping {
+    0%   { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(3.2); opacity: 0; }
+}
+.hs-ping { animation: hs-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }

@@ -1,5 +1,9 @@
+"use client"
+
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { cn } from "../../lib/utils"
 
 const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
     {
@@ -45,14 +49,15 @@ const SOCIALS = [
 ]
 
 export function SiteFooter() {
+    const dark = usePathname() === "/"
     return (
-        <footer className="border-t border-zinc-200 bg-zinc-50">
+        <footer className={cn("border-t border-zinc-200 bg-zinc-50", dark && "border-white/[0.06] bg-[#07080a]")}>
             <div className="mx-auto max-w-[1140px] px-6 py-16 md:px-8 md:py-20">
                 <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
                     <div className="col-span-2">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/logo.svg" alt="Hypersave" className="h-6 w-auto" />
-                        <p className="mt-5 max-w-xs text-sm leading-relaxed text-zinc-500">
+                        <img src="/logo.svg" alt="Hypersave" className={cn("h-6 w-auto", dark && "invert")} />
+                        <p className={cn("mt-5 max-w-xs text-sm leading-relaxed text-zinc-500", dark && "text-zinc-500")}>
                             Governed memory for AI at work. One memory for every AI tool and agent, with
                             permissions, citations and deletion built in.
                         </p>
@@ -63,7 +68,7 @@ export function SiteFooter() {
                                     href={s.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-zinc-900"
+                                    className={cn("text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400 transition-colors hover:text-zinc-900", dark && "text-zinc-500 hover:text-white")}
                                 >
                                     {s.label}
                                 </a>
@@ -73,7 +78,7 @@ export function SiteFooter() {
 
                     {COLUMNS.map((col) => (
                         <div key={col.title}>
-                            <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+                            <h4 className={cn("font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400", dark && "text-zinc-500")}>
                                 {col.title}
                             </h4>
                             <ul className="mt-5 space-y-3">
@@ -84,7 +89,7 @@ export function SiteFooter() {
                                                 href={link.href}
                                                 target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                                                 rel="noopener noreferrer"
-                                                className="group inline-flex items-center gap-0.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900"
+                                                className={cn("group inline-flex items-center gap-0.5 text-sm text-zinc-500 transition-colors hover:text-zinc-900", dark && "text-zinc-400 hover:text-white")}
                                             >
                                                 {link.label}
                                                 <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-60" />
@@ -92,7 +97,7 @@ export function SiteFooter() {
                                         </li>
                                     ) : (
                                         <li key={link.label}>
-                                            <Link href={link.href} className="text-sm text-zinc-500 transition-colors hover:text-zinc-900">
+                                            <Link href={link.href} className={cn("text-sm text-zinc-500 transition-colors hover:text-zinc-900", dark && "text-zinc-400 hover:text-white")}>
                                                 {link.label}
                                             </Link>
                                         </li>
@@ -103,11 +108,11 @@ export function SiteFooter() {
                     ))}
                 </div>
 
-                <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 md:flex-row md:items-center">
-                    <p className="text-xs text-zinc-500">
+                <div className={cn("mt-16 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 md:flex-row md:items-center", dark && "border-white/[0.08]")}>
+                    <p className={cn("text-xs text-zinc-500", dark && "text-zinc-600")}>
                         &copy; {new Date().getFullYear()} Unite Group Inc. · Hypersave is a product of Unite Group Inc.
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                    <p className={cn("font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400", dark && "text-zinc-600")}>
                         Governed memory · stored in the EU
                     </p>
                 </div>

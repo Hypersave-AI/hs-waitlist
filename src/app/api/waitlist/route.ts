@@ -98,10 +98,10 @@ export async function POST(req: Request) {
                 <!DOCTYPE html>
                 <html>
                 <head>
-                    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
                     <style>
                         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-                        .serif { font-family: 'Instrument Serif', serif; }
+                        .display { font-family: 'Inter', -apple-system, sans-serif; }
                     </style>
                 </head>
                 <body style="margin: 0; padding: 0; background-color: #ffffff; color: #000000;">
@@ -110,7 +110,7 @@ export async function POST(req: Request) {
                             <img src="https://hypersave.io/logo.png" alt="Hypersave" style="height: 32px; width: auto;" />
                         </div>
                         
-                        <h1 class="serif" style="font-size: 48px; font-weight: 400; letter-spacing: -0.04em; line-height: 0.9; margin-bottom: 24px; text-align: center; font-style: italic;">
+                        <h1 class="display" style="font-size: 44px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: 24px; text-align: center;">
                             Don't Remember, <br/> 
                             <span style="color: #000000;">Just Hypersave.</span>
                         </h1>

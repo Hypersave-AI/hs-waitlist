@@ -21,6 +21,7 @@ const LOGIN_URL = "https://platform.hypersave.io/login"
 
 export function SiteNav() {
     const pathname = usePathname()
+    const dark = pathname === "/"
     const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
 
@@ -38,13 +39,17 @@ export function SiteNav() {
             <div
                 className={cn(
                     "transition-colors duration-300",
-                    scrolled ? "border-b border-zinc-200 bg-white" : "border-b border-transparent",
+                    scrolled
+                        ? dark
+                            ? "border-b border-white/[0.08] bg-[#07080a]/80 backdrop-blur-xl"
+                            : "border-b border-zinc-200 bg-white"
+                        : "border-b border-transparent",
                 )}
             >
                 <nav className="mx-auto flex h-16 max-w-[1140px] items-center justify-between px-6 md:px-8">
                     <Link href="/" className="flex items-center" aria-label="Hypersave home">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/logo.svg" alt="Hypersave" className="h-[20px] w-auto" />
+                        <img src="/logo.svg" alt="Hypersave" className={cn("h-[20px] w-auto", dark && "invert")} />
                     </Link>
 
                     <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
@@ -56,7 +61,9 @@ export function SiteNav() {
                                     href={link.href}
                                     className={cn(
                                         "rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors",
-                                        active ? "text-zinc-950" : "text-zinc-500 hover:text-zinc-950",
+                                        active
+                                            ? dark ? "text-white" : "text-zinc-950"
+                                            : dark ? "text-zinc-400 hover:text-white" : "text-zinc-500 hover:text-zinc-950",
                                     )}
                                 >
                                     {link.label}
@@ -67,7 +74,7 @@ export function SiteNav() {
                             href={DOCS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-0.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+                            className={cn("flex items-center gap-0.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium text-zinc-500 transition-colors hover:text-zinc-950", dark && "text-zinc-400 hover:text-white")}
                         >
                             Docs
                             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -77,7 +84,7 @@ export function SiteNav() {
                     <div className="hidden items-center gap-2 lg:flex">
                         <a
                             href="mailto:sales@hypersave.io?subject=Hypersave%20for%20our%20company"
-                            className="px-3 text-[13.5px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                            className={cn("px-3 text-[13.5px] font-medium text-zinc-600 transition-colors hover:text-zinc-950", dark && "text-zinc-400 hover:text-white")}
                         >
                             Talk to us
                         </a>
@@ -85,7 +92,7 @@ export function SiteNav() {
                             href={LOGIN_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 text-[13.5px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                            className={cn("px-3 text-[13.5px] font-medium text-zinc-600 transition-colors hover:text-zinc-950", dark && "text-zinc-400 hover:text-white")}
                         >
                             Sign in
                         </a>
@@ -93,7 +100,7 @@ export function SiteNav() {
                             href={SIGNUP_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-950 px-4 text-[13.5px] font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.98]"
+                            className={cn("group inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-950 px-4 text-[13.5px] font-semibold text-white transition-all hover:bg-zinc-800 active:scale-[0.98]", dark && "bg-white text-black hover:bg-zinc-200")}
                         >
                             Get API key
                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -102,7 +109,7 @@ export function SiteNav() {
 
                     <button
                         onClick={() => setOpen((v) => !v)}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-900 lg:hidden"
+                        className={cn("flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-900 lg:hidden", dark && "border-white/15 text-white")}
                         aria-label="Toggle menu"
                     >
                         {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -117,14 +124,14 @@ export function SiteNav() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2 }}
-                        className="border-b border-zinc-200 bg-white lg:hidden"
+                        className={cn("border-b border-zinc-200 bg-white lg:hidden", dark && "border-white/10 bg-[#07080a]")}
                     >
                         <div className="flex flex-col gap-1 px-6 py-5">
                             {NAV_LINKS.map((link) => (
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="rounded-xl px-4 py-3 text-base font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950"
+                                    className={cn("rounded-xl px-4 py-3 text-base font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950", dark && "text-zinc-300 hover:bg-white/5 hover:text-white")}
                                 >
                                     {link.label}
                                 </Link>
@@ -133,22 +140,22 @@ export function SiteNav() {
                                 href={DOCS_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50"
+                                className={cn("flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50", dark && "text-zinc-300 hover:bg-white/5")}
                             >
                                 Docs <ArrowUpRight className="h-4 w-4" />
                             </a>
                             <a
                                 href="mailto:sales@hypersave.io?subject=Hypersave%20for%20our%20company"
-                                className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50"
+                                className={cn("flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50", dark && "text-zinc-300 hover:bg-white/5")}
                             >
                                 Talk to us
                             </a>
-                            <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-200 pt-5">
+                            <div className={cn("mt-4 flex flex-col gap-2.5 border-t border-zinc-200 pt-5", dark && "border-white/10")}>
                                 <a
                                     href={LOGIN_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="rounded-full border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-900"
+                                    className={cn("rounded-full border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-900", dark && "border-white/15 text-white")}
                                 >
                                     Sign in
                                 </a>
@@ -156,7 +163,7 @@ export function SiteNav() {
                                     href={SIGNUP_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="rounded-full bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white"
+                                    className={cn("rounded-full bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white", dark && "bg-white text-black")}
                                 >
                                     Get API key
                                 </a>

@@ -72,12 +72,12 @@ export default function HowItWorksPage() {
                     </Reveal>
                     <Reveal delay={0.06}>
                         <h1 className="mt-6 max-w-3xl font-display text-[2.75rem] leading-[1.02] text-zinc-950 md:text-7xl">
-                            From a question to a <span className="text-accent">cited answer</span>.
+                            From a question to a <span className="text-accent">verified answer</span>.
                         </h1>
                     </Reveal>
                     <Reveal delay={0.12}>
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500">
-                            Every <span className="font-mono text-accent">/v1/ask</span> runs a
+                            Each <span className="font-mono text-accent">/v1/ask</span> can run a
                             ten-stage pipeline. Behind it, a layered architecture and background
                             workers keep memory sharp — and a launch harness proves it all works.
                         </p>

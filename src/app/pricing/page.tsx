@@ -22,7 +22,7 @@ const PLANS = [
             "10,000 recalls / month",
             "3 API keys",
             "Facts, knowledge graph, timelines",
-            "MCP server + SDKs",
+            "MCP server + TypeScript SDK",
         ],
     },
     {
@@ -114,7 +114,7 @@ export default function PricingPage() {
                             >
                                 {plan.featured ? (
                                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                                        Most used
+                                        Recommended
                                     </p>
                                 ) : (
                                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">

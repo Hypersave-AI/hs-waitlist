@@ -26,7 +26,7 @@ curl -X POST https://api.hypersave.io/v1/ask \\
   -H "Content-Type: application/json" \\
   -d '{ "query": "where do I work now?" }'
 # → { "success": true, "answer": "…", "confidence": <0–1>, "sources": [ … ] }`,
-    JavaScript: `import Hypersave from "hypersave";
+    TypeScript: `import Hypersave from "hypersave";
 
 const hs = new Hypersave({ apiKey: process.env.HYPERSAVE_API_KEY! });
 
@@ -50,7 +50,9 @@ requests.post(f"{API}/save", headers=headers, json={
 
 # Ask a question
 res = requests.post(f"{API}/ask", headers=headers,
-                    json={"query": "where do I work now?"}).json()
+                    json={"query": "where do I work now?"})
+res.raise_for_status()
+res = res.json()
 print(res["answer"], res["confidence"])`,
 }
 
@@ -139,7 +141,7 @@ export default function DevelopersPage() {
             <Section className="border-t border-zinc-200 bg-zinc-50">
                 <Container>
                     <SectionLabel index="02 / 03">Install & download</SectionLabel>
-                    <SectionHeading title="Pick a client." lead="Official SDKs and an MCP server. All you need is your API key in the environment." />
+                    <SectionHeading title="Pick a client." lead="The official TypeScript SDK and an MCP server. All you need is your API key in the environment." />
                     <div className="mt-12 grid gap-4 md:grid-cols-3">
                         {INSTALLS.map((it, i) => (
                             <Reveal key={it.title} delay={i * 0.06}>

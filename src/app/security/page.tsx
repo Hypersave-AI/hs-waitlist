@@ -21,7 +21,7 @@ const CONTROLS = [
     },
     {
         title: "You control deletion",
-        body: "Delete a memory, a namespace, or everything with one API call. Full erasure removes the data and revokes pending work for that account.",
+        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and the data is removed permanently.",
     },
     {
         title: "Models under enterprise terms",

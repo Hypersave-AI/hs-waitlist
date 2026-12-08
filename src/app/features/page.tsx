@@ -61,7 +61,7 @@ const REASONING = [
     { icon: Users, name: "Multi-speaker attribution", desc: "In conversations and transcripts, facts are attributed to the right speaker so memories never get crossed between people." },
     { icon: Network, name: "Knowledge graph", desc: "Entities and relations are extracted automatically into a graph with multi-hop traversal (up to three hops by default)." },
     { icon: Search, name: "Hybrid search + RRF", desc: "Four searches run in parallel — facts, graph triplets, keyword, reminders — fused with reciprocal-rank fusion and source weighting." },
-    { icon: Trash2, name: "Forget on command", desc: "Delete one memory, a namespace, or everything with one call. Full erasure removes the data and cancels pending work for that account." },
+    { icon: Trash2, name: "Forget on command", desc: "Delete one memory, a namespace, or everything with one call. Ask for a hard delete and the data is removed permanently." },
     { icon: ShieldCheck, name: "Answer verification", desc: "Synthesized answers are cross-checked against your facts for grounding — low confidence falls back instead of hallucinating." },
 ]
 
@@ -213,7 +213,7 @@ export default function FeaturesPage() {
                     <SectionLabel index="05 / 05">Reasoning & retrieval</SectionLabel>
                     <SectionHeading
                         title={<>How it finds the <span className="text-accent">truth</span>.</>}
-                        lead="The retrieval path is where Hypersave separates from RAG — temporal awareness, multi-speaker attribution, a real knowledge graph, hybrid fusion, reranking and verification."
+                        lead="The retrieval path is where Hypersave separates from RAG — temporal awareness, multi-speaker attribution, a real knowledge graph, hybrid fusion and verification."
                     />
                     <div className="mt-12 grid gap-4 md:grid-cols-2">
                         {REASONING.map((r, i) => (

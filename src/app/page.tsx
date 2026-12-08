@@ -178,7 +178,7 @@ const CONTROLS = [
     {
         icon: Sparkles,
         title: "Model use",
-        body: "Answers come from Azure OpenAI in its EU data zone. Search embeddings are created on Google Vertex AI in the US. All providers are under enterprise terms that don't train on your data.",
+        body: "Answers come from Azure OpenAI in its EU data zone. Search embeddings are created on Google Vertex AI in the US, and scanned documents use its global endpoint. All providers are under enterprise terms that don't train on your data.",
     },
     {
         icon: ScrollText,
@@ -216,7 +216,7 @@ const FAQ = [
     },
     {
         q: "What happens to data we delete?",
-        a: "A hard delete removes it from the live database straight away, and it stops appearing in answers. Copies inside our encrypted backups age out within 90 days.",
+        a: "A hard delete removes it from the live database straight away, and it stops appearing in answers. Copies inside our encrypted backups age out within 180 days.",
     },
     {
         q: "What does it cost?",

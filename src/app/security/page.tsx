@@ -21,7 +21,7 @@ const CONTROLS = [
     },
     {
         title: "You control deletion",
-        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and it is removed from the live database; copies in encrypted backups age out within 90 days.",
+        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and it is removed from the live database; copies in encrypted backups age out within 180 days.",
     },
     {
         title: "Models under enterprise terms",

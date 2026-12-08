@@ -17,18 +17,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
     metadataBase: new URL("https://hypersave.io"),
     title: {
-        default: "Hypersave — Memory for AI that isn't locked to one model",
+        default: "Hypersave — Governed memory for AI at work",
         template: "%s — Hypersave",
     },
     description:
-        "Hypersave is portable memory for AI. Bring your data; Hypersave turns it into memory your AI actually uses — across every model and app. You own it, not your model vendor.",
+        "One memory layer for the AI tools and agents your company uses. Each person's AI recalls only what they're allowed to see, cites its sources, and forgets on command. Stored in the EU.",
     keywords: [
+        "governed memory",
         "AI memory",
+        "company memory",
+        "permission-aware AI",
+        "AI governance",
         "memory API",
-        "portable AI memory",
-        "model-agnostic memory",
-        "agent memory",
-        "RAG alternative",
+        "MCP memory",
+        "GDPR AI memory",
         "Hypersave",
     ],
     authors: [{ name: "Unite Group Inc." }],
@@ -36,15 +38,15 @@ export const metadata: Metadata = {
         type: "website",
         url: "https://hypersave.io",
         siteName: "Hypersave",
-        title: "Hypersave — Memory for AI that isn't locked to one model",
+        title: "Hypersave — Governed memory for AI at work",
         description:
-            "Portable memory for AI. Bring your data; recall it across every model and app. You own it.",
+            "One memory for every AI at work. Permission-aware, cited, forgettable, stored in the EU.",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Hypersave — Memory for AI that isn't locked to one model",
+        title: "Hypersave — Governed memory for AI at work",
         description:
-            "Portable memory for AI. Bring your data; recall it across every model and app. You own it.",
+            "One memory for every AI at work. Permission-aware, cited, forgettable, stored in the EU.",
         creator: "@HypersaveAI",
     },
     icons: {
@@ -63,8 +65,16 @@ export default function RootLayout({
             <body
                 className={`${geist.variable} ${geistMono.variable} antialiased bg-white text-zinc-950`}
             >
+                <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+                >
+                    Skip to content
+                </a>
                 <SiteNav />
-                {children}
+                <div id="main" tabIndex={-1} className="outline-none">
+                    {children}
+                </div>
                 <SiteFooter />
             </body>
         </html>

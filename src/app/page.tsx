@@ -1,552 +1,580 @@
-"use client"
-
-import React from "react"
-import { motion } from "framer-motion"
 import {
-    Globe,
-    Youtube,
-    FileText,
-    Github,
-    MessagesSquare,
-    ImageIcon,
     ArrowRight,
-    Repeat2,
-    Lock,
-    Layers,
+    ArrowUpRight,
     Check,
+    FileText,
+    KeyRound,
+    Layers3,
+    Lock,
+    MapPin,
+    ScrollText,
     Sparkles,
-    BellRing,
-    Brain,
 } from "lucide-react"
-import { OpenAI, Claude, Gemini } from "@lobehub/icons"
-import { Integrations } from "../components/site/Integrations"
-import {
-    Container,
-    Section,
-    SectionHeading,
-    SectionLabel,
-    Reveal,
-    Button,
-    Pill,
-    LiveDot,
-} from "../components/site/ui"
+import { HeroConsole } from "../components/home/HeroConsole"
+import { ConnectStrip } from "../components/home/ConnectStrip"
+import { DevTabs } from "../components/home/DevTabs"
 
-const PROBLEMS = [
+const SIGNUP = "https://platform.hypersave.io/signup"
+const DOCS = "https://docs.hypersave.io"
+const TALK = "mailto:sales@hypersave.io?subject=Hypersave%20for%20our%20company"
+const DEPLOY = "mailto:sales@hypersave.io?subject=Hypersave%20Deploy"
+
+/* ------------------------------------------------------------------ primitives */
+
+const W = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
+    <div className={`mx-auto w-full max-w-[1200px] px-6 md:px-8 ${className}`}>{children}</div>
+)
+
+function Cta({
+    href,
+    children,
+    kind = "primary",
+    size = "md",
+}: {
+    href: string
+    children: React.ReactNode
+    kind?: "primary" | "ghost"
+    size?: "md" | "lg"
+}) {
+    const external = href.startsWith("http")
+    const base =
+        "group inline-flex items-center justify-center gap-2 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+    const sizes = size === "lg" ? "h-12 px-6 text-[15px]" : "h-10 px-4 text-[14px]"
+    const kinds =
+        kind === "primary"
+            ? "bg-white text-black hover:bg-zinc-200 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_30px_-6px_rgba(45,212,191,0.45)]"
+            : "border border-white/15 bg-white/[0.03] text-zinc-100 hover:border-white/25 hover:bg-white/[0.07]"
+    return (
+        <a
+            href={href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className={`${base} ${sizes} ${kinds}`}
+        >
+            {children}
+            {kind === "primary" && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
+        </a>
+    )
+}
+
+function Label({ children }: { children: React.ReactNode }) {
+    return (
+        <p className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.18em] text-teal-300">
+            <span className="h-px w-5 bg-teal-400/60" />
+            {children}
+        </p>
+    )
+}
+
+function H2({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+    return (
+        <h2
+            className={`text-gradient mt-5 text-balance text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.04em] md:text-[3.6rem] ${className}`}
+        >
+            {children}
+        </h2>
+    )
+}
+
+function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+    return (
+        <div
+            className={`edge-light group relative overflow-hidden border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-white/[0.01] transition-colors hover:border-white/[0.14] ${className}`}
+        >
+            {children}
+        </div>
+    )
+}
+
+function CardText({ k, title, body }: { k: string; title: string; body: string }) {
+    return (
+        <div className="relative z-10 p-7">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">{k}</p>
+            <h3 className="mt-3 text-[20px] font-semibold tracking-[-0.02em] text-white">{title}</h3>
+            <p className="mt-2 max-w-md text-[14.5px] leading-relaxed text-zinc-400">{body}</p>
+        </div>
+    )
+}
+
+/* ------------------------------------------------------------------ content */
+
+const AUDIT = [
+    ["ask", "priya", "2 sources cited"],
+    ["save", "crm-sync", "14 items"],
+    ["legal_hold", "acme-dispute", "set"],
+    ["subject_access", "j.doe", "export ready"],
+    ["ask", "tom", "1 source cited"],
+    ["forget", "mem_8f2", "removed"],
+    ["retention_policy", "support", "updated"],
+    ["export", "admin", "audit log"],
+]
+
+const OFFERS = [
     {
-        icon: Repeat2,
-        title: "It forgets every session",
-        body: "Your assistant starts from zero each conversation. Users repeat themselves, and context dies the moment the chat ends.",
+        name: "Platform",
+        who: "For developers and product teams",
+        price: "$0",
+        unit: "to start",
+        items: ["Free: 2M memory tokens, 10,000 recalls a month", "Pro $15 and Scale $199 a month", "API, TypeScript SDK and MCP server", "Enterprise volumes and terms"],
+        cta: { label: "Start for free", href: SIGNUP },
+        featured: false,
     },
     {
-        icon: Lock,
-        title: "Its memory is locked in",
-        body: "Memory inside ChatGPT or Claude is trapped there. Switch models or ship your own app and everything it knew is gone.",
+        name: "Hypersave Deploy",
+        who: "We set it up with you in about three weeks",
+        price: "Fixed fee",
+        unit: "",
+        items: ["Connect your systems and map permissions", "Load history, set retention and legal hold", "Wire memory into the AI tools you use", "Signed leak-test report at handover"],
+        cta: { label: "Plan a deployment", href: DEPLOY },
+        featured: true,
     },
     {
-        icon: Layers,
-        title: "RAG returns chunks, not answers",
-        body: "Vector similarity isn't relevance. You get fragments to stuff in a prompt — not facts, and no idea if they're even true.",
+        name: "Managed Memory",
+        who: "We run it with you, every month",
+        price: "Monthly",
+        unit: "",
+        items: ["Connector health and permission reconciliation", "A monthly leak audit", "Governance pack: what your AIs read and wrote", "Joiner and leaver handovers"],
+        cta: { label: "Talk to us", href: TALK },
+        featured: false,
     },
 ]
 
-const USE_CASES = [
+const CONTROLS = [
+    { icon: MapPin, title: "Stored in Stockholm", body: "AWS eu-north-1, with 14-day point-in-time recovery and encrypted hourly backups." },
+    { icon: Lock, title: "Encrypted", body: "TLS in transit. Database storage encrypted with AWS KMS; backups encrypted at rest." },
+    { icon: Layers3, title: "Isolated", body: "Every memory is scoped to its account and namespace, enforced in the write path and tested every release." },
+    { icon: KeyRound, title: "Access control", body: "Roles for owners, admins, members and viewers. API keys stored only as hashes, scopable to namespaces." },
+    { icon: Sparkles, title: "No training", body: "Answers come from Azure OpenAI's EU data zone; embeddings from Google Vertex AI in the US. Neither trains on your data." },
+    { icon: ScrollText, title: "On the record", body: "Audit log with export, data export, retention policies, legal hold and subject-access requests." },
+]
+
+const NEXT = [
+    "Hosted MCP endpoint for ChatGPT, Claude and Copilot",
+    "Microsoft 365, SharePoint and Teams with permission sync",
+    "Google Drive",
+    "Permissions in the SDK and MCP server",
+    "Workspace console",
+    "Python SDK",
+    "Open benchmarks for quality and leaks",
+]
+
+const FAQ = [
     {
-        title: "Assistants that remember your users",
-        body: "Persistent context and per-user profiles, so people come back to an AI that already knows their preferences, history and constraints.",
-        accent: true,
+        q: "Won't the AI vendors build this themselves?",
+        a: "Each vendor's memory lives inside its own product. In December 2026 a group of AI companies agreed to make files and skills portable between agents while letting memories stay private inside each one. Your company uses several AIs at once, so its memory, and the permissions, retention and deletion around it, has to sit outside any one of them.",
     },
     {
-        title: "Agents with long-term memory",
-        body: "Memory that survives across runs and is shared across your whole agent fleet — so agents stop repeating work and start compounding.",
+        q: "Where is our data stored and processed?",
+        a: "Everything you save is stored on AWS in Stockholm (eu-north-1). Answers are written by models in Azure OpenAI's EU data zone. Search embeddings are created on Google Vertex AI in the US, and scanned documents and a fallback model run on Vertex AI's global endpoint, so that processing happens outside the EU. All providers are under enterprise terms that don't use your data for training.",
     },
     {
-        title: "Personalized products",
-        body: "Every user gets an experience that adapts to them. Generic AI churns; an assistant that learns each person keeps them.",
+        q: "How is this different from a vector database or RAG?",
+        a: "A vector store returns similar text. Hypersave extracts facts, tracks which one is current, filters by who is asking, cites its sources and keeps an audit trail, so you don't build those layers yourself.",
     },
     {
-        title: "Your own second brain",
-        body: "Save everything — notes, links, videos, files — and recall any of it in plain language, with answers checked against what you saved.",
+        q: "What happens to data we delete?",
+        a: "A hard delete removes it from the live database straight away, and it stops appearing in answers. Copies inside our encrypted backups age out within 180 days.",
+    },
+    {
+        q: "What does it cost?",
+        a: "The platform starts free with 2M memory tokens and 10,000 recalls a month. Pro is $15 a month, Scale $199, and Enterprise is priced to your volume. Deploy and Managed Memory are quoted per company.",
+    },
+    {
+        q: "What is a leak-test report?",
+        a: "At the end of a Deploy we test that people can't retrieve what they aren't allowed to see, including straight after access is revoked, and hand you the signed results.",
     },
 ]
 
-const BRAIN_PILLARS = [
-    {
-        icon: Sparkles,
-        title: "It learns",
-        body: "Self-learning synapses infer how you communicate, decide and work — no tagging. Your profile sharpens with every interaction.",
-    },
-    {
-        icon: BellRing,
-        title: "It acts",
-        body: "Proactive recall: context-triggered reminders, a weekly watchlist of blockers, and alerts when new facts contradict the old.",
-    },
-    {
-        icon: Brain,
-        title: "It reasons",
-        body: "Temporal reasoning — now vs. before — a knowledge graph, and answers verified against your own facts before they're returned.",
-    },
-]
-
-const SOURCES = [
-    { icon: Globe, className: "text-sky-600" },
-    { icon: Youtube, className: "text-red-500" },
-    { icon: FileText, className: "text-rose-500" },
-    { icon: Github, className: "text-zinc-900" },
-    { icon: ImageIcon, className: "text-violet-500" },
-    { icon: MessagesSquare, className: "text-emerald-600" },
-]
+/* ------------------------------------------------------------------ page */
 
 export default function Home() {
     return (
-        <main className="bg-white">
-            {/* ============================ HERO ============================ */}
-            <section className="relative overflow-hidden px-6 pb-16 pt-36 md:pt-44">
-                <div className="dot-grid mask-radial pointer-events-none absolute inset-0 opacity-70" />
-                <div className="pointer-events-none absolute left-1/2 top-24 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-accent-soft blur-[80px]" />
+        <main className="home-dark relative overflow-hidden bg-[#07080a] text-zinc-300">
+            {/* ============================== HERO ============================== */}
+            <section className="relative pt-36 md:pt-44">
+                <div className="line-grid-dark mask-fade-y pointer-events-none absolute inset-x-0 top-0 h-[900px]" />
+                <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[720px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(45,212,191,0.20),transparent)]" />
 
-                <Container className="relative">
-                    <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <Pill>
-                                <LiveDot />
-                                The cognitive memory layer · now live
-                            </Pill>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                            className="mt-7 text-balance font-display text-[2.75rem] leading-[1.02] text-zinc-950 sm:text-6xl md:text-7xl"
-                        >
-                            Memory that <span className="text-accent">thinks</span>
-                            <br className="hidden sm:block" /> — and works with any model.
-                        </motion.h1>
-
-                        <motion.p
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.15 }}
-                            className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-500"
-                        >
-                            Bring your data and Hypersave turns it into memory your AI actually uses —
-                            it learns your patterns, recalls with verified answers, and works across
-                            every model and app. You own it, not your model vendor.
-                        </motion.p>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.25 }}
-                            className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
-                        >
-                            <Button href="https://platform.hypersave.io/signup" size="lg" arrow>
-                                Get your API key
-                            </Button>
-                            <Button href="https://docs.hypersave.io" variant="ghost" size="lg">
-                                Read the docs
-                            </Button>
-                        </motion.div>
-                    </div>
-
-                    {/* Works with any model */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                        className="mt-16"
+                <W className="relative text-center">
+                    <a
+                        href="#product"
+                        className="hs-rise inline-flex items-center gap-2 border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 text-[12.5px] text-zinc-300 transition-colors hover:border-white/20"
                     >
-                        <p className="mb-6 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-                            Works with any model
-                        </p>
-                        <Integrations />
-                    </motion.div>
-                </Container>
+                        <span className="bg-teal-400/15 px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-teal-300">New</span>
+                        Permission-aware company memory
+                        <ArrowRight className="h-3.5 w-3.5 text-zinc-500" />
+                    </a>
+
+                    <h1
+                        className="hs-rise text-gradient mx-auto mt-8 max-w-[15ch] text-balance text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.05em] sm:text-[4.4rem] md:text-[5.6rem]"
+                        style={{ animationDelay: "80ms" }}
+                    >
+                        Memory for every AI at work.
+                    </h1>
+
+                    <p
+                        className="hs-rise mx-auto mt-7 max-w-[40rem] text-balance text-[17px] leading-relaxed text-zinc-400 md:text-[19px]"
+                        style={{ animationDelay: "160ms" }}
+                    >
+                        One shared memory for Claude, Copilot, Cursor and your own agents. Each person&apos;s AI recalls only
+                        what they&apos;re allowed to see, cites its sources, and forgets on command.
+                    </p>
+
+                    <div className="hs-rise mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
+                        <Cta href={SIGNUP} size="lg">
+                            Start for free
+                        </Cta>
+                        <Cta href={TALK} size="lg" kind="ghost">
+                            Talk to us
+                        </Cta>
+                    </div>
+                    <p className="hs-rise mt-5 font-mono text-[12px] text-zinc-500" style={{ animationDelay: "300ms" }}>
+                        Free plan · 2M tokens a month · Stored in the EU
+                    </p>
+                </W>
+
+                {/* product shot */}
+                <W className="relative mt-16 md:mt-20">
+                    <div className="pointer-events-none absolute inset-x-[10%] top-10 h-[70%] bg-teal-400/20 blur-[120px]" />
+                    <div className="hs-tilt-in relative" style={{ animationDelay: "200ms" }}>
+                        <HeroConsole />
+                    </div>
+                </W>
             </section>
 
-            {/* ============================ STAT STRIP ============================ */}
-            <div className="border-y border-zinc-200 bg-zinc-50">
-                <Container>
-                    <div className="grid grid-cols-1 divide-y divide-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                        {[
-                            { v: "EU-hosted", l: "stored on AWS in Stockholm" },
-                            { v: "2 calls", l: "save it, then ask in plain language" },
-                            { v: "Any model", l: "OpenAI, Claude, Gemini & beyond" },
-                        ].map((s) => (
-                            <div key={s.l} className="px-6 py-9 text-center">
-                                <div className="font-display text-3xl text-zinc-950 md:text-4xl">{s.v}</div>
-                                <div className="mt-2 text-sm text-zinc-500">{s.l}</div>
-                            </div>
-                        ))}
-                    </div>
-                </Container>
-            </div>
+            {/* ============================== WORKS WITH ============================== */}
+            <W className="py-20 md:py-24">
+                <ConnectStrip />
+            </W>
 
-            {/* ============================ PROBLEM ============================ */}
-            <Section>
-                <Container>
-                    <SectionLabel index="01 / 05">The problem</SectionLabel>
-                    <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-                        <SectionHeading
-                            title={
-                                <>
-                                    Your AI forgets.
-                                    <br />
-                                    And its memory isn&apos;t <span className="text-accent">yours</span>.
-                                </>
-                            }
-                            lead="Every AI product hits the same wall: no durable memory, and what little there is gets trapped inside one vendor's ecosystem."
-                        />
-                        <div className="grid gap-4 sm:grid-cols-1">
-                            {PROBLEMS.map((p, i) => (
-                                <Reveal key={p.title} delay={i * 0.06}>
-                                    <div className="flex gap-4 rounded-2xl border border-zinc-200 bg-white p-5">
-                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
-                                            <p.icon className="h-5 w-5" strokeWidth={1.6} />
-                                        </span>
-                                        <div>
-                                            <h4 className="text-[15px] font-semibold text-zinc-950">{p.title}</h4>
-                                            <p className="mt-1.5 text-sm leading-relaxed text-zinc-500">{p.body}</p>
-                                        </div>
-                                    </div>
-                                </Reveal>
-                            ))}
-                        </div>
-                    </div>
+            {/* ============================== STATEMENT ============================== */}
+            <W className="pb-20 md:pb-28">
+                <p className="max-w-[60rem] text-balance text-[1.75rem] font-medium leading-[1.2] tracking-[-0.03em] text-white md:text-[2.6rem]">
+                    Every AI at work wants to remember everything.{" "}
+                    <span className="text-zinc-500">
+                        Hypersave decides who it remembers it for: recall that follows your permissions, answers that cite
+                        their sources, and deletion that actually deletes, in one memory every model can use.
+                    </span>
+                </p>
+            </W>
 
-                    {/* Contrast */}
-                    <Reveal>
-                        <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 md:grid-cols-2">
-                            <div className="bg-zinc-50 p-7">
-                                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-                                    Without Hypersave
-                                </span>
-                                <p className="mt-3 text-lg font-medium text-zinc-400 line-through decoration-zinc-300">
-                                    Stores chunks. Starts from zero. Locked to one model.
-                                </p>
-                            </div>
-                            <div className="bg-white p-7">
-                                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                                    With Hypersave
-                                </span>
-                                <p className="mt-3 text-lg font-medium text-zinc-900">
-                                    Evolving facts. Remembered for as long as they matter. Yours,
-                                    everywhere.
-                                </p>
-                            </div>
-                        </div>
-                    </Reveal>
-                </Container>
-            </Section>
+            {/* ============================== PRODUCT BENTO ============================== */}
+            <section id="product" className="scroll-mt-24 pb-20 md:pb-28">
+                <W>
+                    <Label>Product</Label>
+                    <H2>Governance, built into memory.</H2>
 
-            {/* ============================ HOW (light touch) ============================ */}
-            <Section className="border-t border-zinc-200 bg-zinc-50">
-                <Container>
-                    <SectionLabel index="02 / 05">How it works</SectionLabel>
-                    <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-                        <div>
-                            <SectionHeading
-                                title={
-                                    <>
-                                        Bring your data.
-                                        <br />
-                                        Your AI just <span className="text-accent">knows</span>.
-                                    </>
-                                }
-                                lead="Two endpoints. Save anything; ask in plain language. Hypersave extracts the facts, builds understanding, and returns an answer it has verified against what it knows."
+                    <div className="mt-14 grid gap-4 md:grid-cols-6">
+                        {/* 1. permission-aware recall */}
+                        <Card className="md:col-span-4">
+                            <CardText
+                                k="01 · Permission-aware recall"
+                                title="Same question. Different people. Correct answers."
+                                body="Recall runs as the person asking. Items keep the access rules of their source, and revoking access changes the very next answer."
                             />
-                            <div className="mt-8">
-                                <Button href="/how-it-works" variant="ghost" arrow>
-                                    See the full pipeline
-                                </Button>
+                            <div className="relative grid grid-cols-2 gap-3 px-7 pb-7">
+                                {[
+                                    { who: "Priya · Sales", rows: [true, true, true, false] },
+                                    { who: "Tom · Support", rows: [false, false, true, false] },
+                                ].map((col) => (
+                                    <div key={col.who} className="border border-white/[0.08] bg-black/30 p-3">
+                                        <p className="mb-2.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">{col.who}</p>
+                                        {["Renewal 2027 deal", "Approval FIN-2291", "Ticket #4821", "Salary bands 2027"].map((d, i) => (
+                                            <div
+                                                key={d}
+                                                className={`mb-1.5 flex items-center justify-between gap-2 border px-2.5 py-1.5 text-[11.5px] last:mb-0 ${
+                                                    col.rows[i] ? "border-white/10 text-zinc-200" : "border-white/[0.04] text-zinc-600"
+                                                }`}
+                                            >
+                                                {col.rows[i] ? (
+                                                    <span>{d}</span>
+                                                ) : (
+                                                    <span>
+                                                        <span aria-hidden className="select-none blur-[3px]">Restricted item</span>
+                                                        <span className="sr-only">Restricted</span>
+                                                    </span>
+                                                )}
+                                                {col.rows[i] ? (
+                                                    <Check className="h-3 w-3 text-teal-300" strokeWidth={2.5} />
+                                                ) : (
+                                                    <Lock className="h-3 w-3" />
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ))}
                             </div>
+                        </Card>
+
+                        {/* 2. time-aware */}
+                        <Card className="md:col-span-2">
+                            <CardText k="02 · Always current" title="Knows what's true now." body="New facts supersede old ones and the history is kept." />
+                            <div className="relative px-7 pb-7">
+                                {[
+                                    { d: "3 Sep", t: "15% offered", old: true },
+                                    { d: "28 Oct", t: "16% counter", old: true },
+                                    { d: "12 Nov", t: "18% approved", old: false },
+                                ].map((e) => (
+                                    <div key={e.d} className="relative mb-3 flex items-center gap-4 last:mb-0">
+                                        <span
+                                            className={`relative z-10 h-2.5 w-2.5 shrink-0 border ${e.old ? "border-white/25 bg-[#0b0c0f]" : "border-teal-300 bg-teal-400 shadow-[0_0_14px_rgba(45,212,191,0.8)]"}`}
+                                        />
+                                        <span className="w-12 font-mono text-[11px] text-zinc-500">{e.d}</span>
+                                        <span className={`text-[13px] ${e.old ? "text-zinc-600 line-through decoration-zinc-700" : "font-medium text-white"}`}>{e.t}</span>
+                                        {!e.old && <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.12em] text-teal-300">current</span>}
+                                    </div>
+                                ))}
+                            </div>
+                        </Card>
+
+                        {/* 3. cited */}
+                        <Card className="md:col-span-2">
+                            <CardText k="03 · Cited answers" title="Every answer shows its work." body="Answers list the documents they came from, so people can check before they act." />
+                            <div className="px-7 pb-7">
+                                <div className="border border-white/[0.08] bg-black/30 p-3.5 text-[13px] leading-relaxed text-zinc-300">
+                                    Acme renews at 18% off list
+                                    <sup className="ml-0.5 bg-teal-400/15 px-1 font-mono text-[10px] text-teal-300">1</sup>, approved by Finance
+                                    <sup className="ml-0.5 bg-teal-400/15 px-1 font-mono text-[10px] text-teal-300">2</sup>.
+                                    <div className="mt-3 flex flex-wrap gap-1.5">
+                                        {["CRM · Renewal 2027", "Finance · FIN-2291"].map((s, i) => (
+                                            <span key={s} className="flex items-center gap-1.5 border border-white/10 px-2 py-1 text-[11px] text-zinc-400">
+                                                <span className="font-mono text-teal-300">{i + 1}</span>
+                                                <FileText className="h-3 w-3" />
+                                                {s}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </Card>
+
+                        {/* 4. forget */}
+                        <Card className="md:col-span-2">
+                            <CardText k="04 · Lawful memory" title="Forgets on command." body="Forget, export, retention, legal hold and subject-access requests, built in." />
+                            <div className="px-7 pb-7">
+                                <div className="border border-white/[0.08] bg-black/40 p-3.5 font-mono text-[11.5px] leading-[1.8]">
+                                    <p className="truncate text-zinc-500">
+                                        <span className="text-sky-300">DELETE</span> /v1/forget/memories/mem_8f2
+                                    </p>
+                                    <p className="text-teal-300">✓ removed from the live database</p>
+                                    <p className="text-teal-300">✓ excluded from future answers</p>
+                                    <p className="text-zinc-600">✓ audit entry written</p>
+                                </div>
+                            </div>
+                        </Card>
+
+                        {/* 5. EU */}
+                        <Card className="md:col-span-2">
+                            <CardText k="05 · Stored in the EU" title="Your memory lives in Stockholm." body="AWS eu-north-1, with point-in-time recovery and encrypted backups." />
+                            <div className="relative mx-7 mb-7 h-[118px] overflow-hidden border border-white/[0.08] bg-black/30">
+                                <div className="dot-grid absolute inset-0" />
+                                <div className="absolute left-[30%] top-[42%]">
+                                    <span className="hs-ping absolute inline-flex h-3 w-3 bg-teal-400" />
+                                    <span className="relative inline-flex h-3 w-3 bg-teal-300 shadow-[0_0_16px_rgba(45,212,191,0.9)]" />
+                                </div>
+                                <span className="absolute left-[30%] top-[42%] ml-6 mt-[-1px] font-mono text-[10.5px] text-zinc-300">eu-north-1 · Stockholm</span>
+                            </div>
+                        </Card>
+
+                        {/* 6. audit */}
+                        <Card className="md:col-span-6">
+                            <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+                                <CardText
+                                    k="06 · Audit log"
+                                    title="A record your reviewers can actually read."
+                                    body="Reads, writes and governance actions are recorded for your account, with an export for review. When someone asks what an AI saw, you have the answer."
+                                />
+                                <div className="relative m-7 mt-0 h-[180px] overflow-hidden border border-white/[0.08] bg-black/40 md:mt-7">
+                                    <div className="hs-ticker">
+                                        {[...AUDIT, ...AUDIT].map(([a, who, d], i) => (
+                                            <div key={i} className="grid grid-cols-[140px_110px_1fr] border-b border-white/[0.05] px-4 py-2 font-mono text-[11.5px]">
+                                                <span className={a === "ask" ? "text-teal-300" : a === "forget" ? "text-rose-300" : "text-sky-300"}>{a}</span>
+                                                <span className="text-zinc-400">{who}</span>
+                                                <span className="text-zinc-600">{d}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#0d0e11] to-transparent" />
+                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0d0e11] to-transparent" />
+                                </div>
+                            </div>
+                        </Card>
+                    </div>
+                </W>
+            </section>
+
+            {/* ============================== DEVELOPERS ============================== */}
+            <section id="developers" className="relative scroll-mt-24 border-y border-white/[0.06] py-20 md:py-28">
+                <div className="pointer-events-none absolute right-[-200px] top-1/2 h-[600px] w-[600px] -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(45,212,191,0.12),transparent)]" />
+                <W className="relative grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                    <div>
+                        <Label>Developers</Label>
+                        <H2>Two calls. That&apos;s the integration.</H2>
+                        <p className="mt-6 max-w-md text-[17px] leading-relaxed text-zinc-400">
+                            Save with one call, ask with another. Supersession, citations and deletion are handled for you. Asking
+                            as a specific person, with their permissions, is on the REST API today.
+                        </p>
+                        <ul className="mt-8 space-y-2.5 text-[14px]">
+                            {[
+                                ["REST API", "live"],
+                                ["TypeScript SDK", "npm i hypersave"],
+                                ["MCP server", "13 tools"],
+                                ["Python SDK", "coming"],
+                            ].map(([k, v]) => (
+                                <li key={k} className="flex max-w-md items-center justify-between border-b border-white/[0.07] pb-2.5">
+                                    <span className="text-zinc-200">{k}</span>
+                                    <span className="font-mono text-[12px] text-zinc-500">{v}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <div className="mt-9 flex flex-wrap gap-3">
+                            <Cta href={SIGNUP}>Get your API key</Cta>
+                            <Cta href={DOCS} kind="ghost">
+                                Read the docs
+                            </Cta>
                         </div>
-                        <Reveal>
-                            <CodeCard />
-                        </Reveal>
                     </div>
-                </Container>
-            </Section>
+                    <DevTabs />
+                </W>
+            </section>
 
-            {/* ============================ CONNECT / ANY MODEL ============================ */}
-            <Section className="border-t border-zinc-200">
-                <Container>
-                    <SectionLabel index="03 / 05">One memory, everywhere</SectionLabel>
-                    <SectionHeading
-                        align="center"
-                        title={
-                            <>
-                                Pour in any data. Recall it with <span className="text-accent">any model</span>.
-                            </>
-                        }
-                        lead="Web pages, videos, PDFs, docs, chats and code go in. One portable memory comes out — usable from OpenAI, Claude, Gemini, your own app, or an MCP agent."
-                    />
-                    <Reveal className="mt-14">
-                        <ConnectVisual />
-                    </Reveal>
-                </Container>
-            </Section>
-
-            {/* ============================ USE CASES ============================ */}
-            <Section className="border-t border-zinc-200 bg-zinc-50">
-                <Container>
-                    <SectionLabel index="04 / 05">Use cases</SectionLabel>
-                    <SectionHeading
-                        title={
-                            <>
-                                Built for anything that needs to <span className="text-accent">remember</span>.
-                            </>
-                        }
-                        lead="From production AI products to your personal second brain — one memory layer, every use case."
-                    />
-                    <div className="mt-12 grid gap-4 md:grid-cols-2">
-                        {USE_CASES.map((u, i) => (
-                            <Reveal key={u.title} delay={(i % 2) * 0.06}>
-                                <div
-                                    className={
-                                        u.accent
-                                            ? "h-full rounded-2xl border border-accent/25 bg-accent-soft p-7"
-                                            : "h-full rounded-2xl border border-zinc-200 bg-white p-7"
-                                    }
-                                >
-                                    <h4 className="text-xl font-semibold text-zinc-950">{u.title}</h4>
-                                    <p className="mt-3 text-[15px] leading-relaxed text-zinc-600">{u.body}</p>
-                                </div>
-                            </Reveal>
-                        ))}
+            {/* ============================== WAYS TO BUY ============================== */}
+            <section className="py-20 md:py-28">
+                <W>
+                    <div className="text-center">
+                        <Label>Pricing</Label>
+                        <H2 className="mx-auto max-w-3xl">Start free. Scale with help.</H2>
                     </div>
-                </Container>
-            </Section>
-
-            {/* ============================ TWO AUDIENCES ============================ */}
-            <Section className="border-t border-zinc-200">
-                <Container>
-                    <div className="grid gap-4 lg:grid-cols-2">
-                        {/* Developers */}
-                        <Reveal>
-                            <div className="flex h-full flex-col rounded-3xl border border-zinc-200 bg-zinc-50 p-9">
-                                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                                    For developers & teams
-                                </span>
-                                <h3 className="mt-4 font-display text-3xl text-zinc-950">The Hypersave API</h3>
-                                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-500">
-                                    Add memory to your app or agent in two calls. REST, a TypeScript
-                                    SDK (Python coming soon), and an MCP server with 13 tools.
+                    <div className="mt-14 grid gap-4 lg:grid-cols-3">
+                        {OFFERS.map((o) => (
+                            <div
+                                key={o.name}
+                                className={`edge-light relative flex flex-col border p-8 ${
+                                    o.featured
+                                        ? "border-teal-400/40 bg-gradient-to-b from-teal-400/[0.10] to-transparent shadow-[0_0_80px_-20px_rgba(45,212,191,0.35)]"
+                                        : "border-white/[0.08] bg-white/[0.02]"
+                                }`}
+                            >
+                                <h3 className="text-[15px] font-semibold text-white">{o.name}</h3>
+                                <p className="mt-1 text-[13.5px] text-zinc-500">{o.who}</p>
+                                <p className="mt-7 text-[2.4rem] font-semibold tracking-[-0.04em] text-white">
+                                    {o.price}
+                                    {o.unit && <span className="ml-2 text-[15px] font-normal tracking-normal text-zinc-500">{o.unit}</span>}
                                 </p>
-                                <div className="mt-7 grid grid-cols-3 gap-3">
-                                    {[
-                                        { v: "2", l: "calls to start" },
-                                        { v: "13", l: "MCP tools" },
-                                        { v: "REST", l: "+ TypeScript SDK" },
-                                    ].map((s) => (
-                                        <div key={s.l} className="rounded-xl border border-zinc-200 bg-white p-3 text-center">
-                                            <div className="text-lg font-semibold text-zinc-950">{s.v}</div>
-                                            <div className="mt-1 text-[11px] text-zinc-400">{s.l}</div>
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="mt-8">
-                                    <Button href="https://platform.hypersave.io/signup" arrow>
-                                        Start building
-                                    </Button>
-                                </div>
-                            </div>
-                        </Reveal>
-
-                        {/* Everyone */}
-                        <Reveal delay={0.06}>
-                            <div className="flex h-full flex-col rounded-3xl border border-zinc-200 bg-white p-9">
-                                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-                                    For everyone
-                                </span>
-                                <h3 className="mt-4 font-display text-3xl text-zinc-950">Hypersave for you</h3>
-                                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-zinc-500">
-                                    A personal memory you carry between every AI you use. Save what
-                                    matters; ask anything later — it remembers so you don&apos;t have to.
-                                </p>
-                                <ul className="mt-7 space-y-3">
-                                    {["One memory across every AI app", "Save links, notes, files & chats", "Recall it instantly, with sources"].map((t) => (
-                                        <li key={t} className="flex items-center gap-3 text-sm text-zinc-700">
-                                            <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={2} />
-                                            {t}
+                                <ul className="mt-7 flex-1 space-y-3">
+                                    {o.items.map((it) => (
+                                        <li key={it} className="flex gap-3 text-[14px] leading-snug text-zinc-300">
+                                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" strokeWidth={2.2} />
+                                            {it}
                                         </li>
                                     ))}
                                 </ul>
-                                <div className="mt-8">
-                                    <Button href="https://platform.hypersave.io/signup" variant="ghost" arrow>
-                                        Get started free
-                                    </Button>
+                                <div className="mt-9">
+                                    <Cta href={o.cta.href} kind={o.featured ? "primary" : "ghost"}>
+                                        {o.cta.label}
+                                    </Cta>
                                 </div>
                             </div>
-                        </Reveal>
-                    </div>
-                </Container>
-            </Section>
-
-            {/* ============================ WHY BETTER (light feature touch) ============================ */}
-            <Section className="border-t border-zinc-200 bg-zinc-50">
-                <Container>
-                    <SectionLabel index="05 / 05">Why it&apos;s better</SectionLabel>
-                    <SectionHeading
-                        title={<>Not a database. A <span className="text-accent">brain</span>.</>}
-                        lead="Storage just hands back what you put in. Hypersave does more — it learns your patterns, acts before you ask, and reasons over time. That's what “memory that thinks” actually means."
-                    />
-                    <div className="mt-12 grid gap-4 md:grid-cols-3">
-                        {BRAIN_PILLARS.map((p, i) => (
-                            <Reveal key={p.title} delay={i * 0.06}>
-                                <div className="h-full rounded-2xl border border-zinc-200 bg-white p-7 shadow-sm">
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                                        <p.icon className="h-5 w-5" strokeWidth={1.6} />
-                                    </span>
-                                    <h4 className="mt-5 text-lg font-semibold text-zinc-950">{p.title}</h4>
-                                    <p className="mt-2 text-sm leading-relaxed text-zinc-500">{p.body}</p>
-                                </div>
-                            </Reveal>
                         ))}
                     </div>
-                    <Reveal delay={0.1}>
-                        <div className="mt-4 flex flex-col items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white px-6 py-5 sm:flex-row">
-                            <p className="text-sm text-zinc-600">
-                                <span className="font-semibold text-zinc-950">A public benchmark harness is coming.</span>{" "}
-                                Until it&apos;s out, we won&apos;t quote a headline number you can&apos;t
-                                reproduce yourself.
+                    <p className="mt-6 text-center text-[13px] text-zinc-500">
+                        Full plan details on the{" "}
+                        <a href="/pricing" className="text-zinc-300 underline decoration-white/20 underline-offset-4 hover:decoration-white">
+                            pricing page
+                        </a>
+                        .
+                    </p>
+                </W>
+            </section>
+
+            {/* ============================== SECURITY ============================== */}
+            <section id="security" className="scroll-mt-24 border-t border-white/[0.06] py-20 md:py-28">
+                <W>
+                    <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                        <div>
+                            <Label>Security</Label>
+                            <H2>Ready for your security review.</H2>
+                            <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-zinc-400">
+                                Plain answers about where your data lives, who can reach it and how it&apos;s removed.
                             </p>
-                            <Button href="/features" variant="ghost" arrow>
-                                Explore the cognitive features
-                            </Button>
+                            <a href="/security" className="mt-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-teal-300 hover:text-teal-200">
+                                Read the security overview <ArrowUpRight className="h-4 w-4" />
+                            </a>
                         </div>
-                    </Reveal>
-                </Container>
-            </Section>
-
-            {/* ============================ CTA ============================ */}
-            <Section className="border-t border-zinc-200">
-                <Container>
-                    <div className="relative overflow-hidden rounded-[2rem] border border-zinc-200 bg-gradient-to-b from-accent-soft to-white px-6 py-20 text-center md:py-24">
-                        <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-[34rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[80px]" />
-                        <div className="relative">
-                            <Reveal>
-                                <h2 className="mx-auto max-w-2xl font-display text-4xl leading-[1.02] text-zinc-950 md:text-6xl">
-                                    Give your AI a memory it owns.
-                                </h2>
-                            </Reveal>
-                            <Reveal delay={0.08}>
-                                <p className="mx-auto mt-5 max-w-lg text-lg text-zinc-500">
-                                    Free to start. Your first memory is one API call away.
-                                </p>
-                            </Reveal>
-                            <Reveal delay={0.14}>
-                                <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                                    <Button href="https://platform.hypersave.io/signup" size="lg" arrow>
-                                        Get your API key
-                                    </Button>
-                                    <Button href="https://docs.hypersave.io" variant="ghost" size="lg">
-                                        Read the docs
-                                    </Button>
+                        <div className="grid gap-px border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2">
+                            {CONTROLS.map((c) => (
+                                <div key={c.title} className="bg-[#07080a] p-6">
+                                    <c.icon className="h-5 w-5 text-teal-300" strokeWidth={1.6} />
+                                    <h3 className="mt-4 text-[15.5px] font-semibold text-white">{c.title}</h3>
+                                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-zinc-400">{c.body}</p>
                                 </div>
-                            </Reveal>
+                            ))}
                         </div>
                     </div>
-                </Container>
-            </Section>
+                </W>
+            </section>
+
+            {/* ============================== NEXT ============================== */}
+            <section className="border-t border-white/[0.06] py-20">
+                <W className="flex flex-col gap-6 md:flex-row md:items-center md:gap-12">
+                    <p className="shrink-0 font-mono text-[11.5px] uppercase tracking-[0.18em] text-zinc-500">Shipping next</p>
+                    <ul className="flex flex-wrap gap-2">
+                        {NEXT.map((n) => (
+                            <li key={n} className="border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-[13px] text-zinc-400">
+                                {n}
+                            </li>
+                        ))}
+                    </ul>
+                </W>
+            </section>
+
+            {/* ============================== FAQ ============================== */}
+            <section className="border-t border-white/[0.06] py-20 md:py-28">
+                <W className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                    <div>
+                        <Label>FAQ</Label>
+                        <H2>Questions, answered.</H2>
+                        <p className="mt-6 text-[15px] text-zinc-500">
+                            Something else?{" "}
+                            <a href="mailto:sales@hypersave.io" className="text-zinc-200 underline decoration-white/20 underline-offset-4 hover:decoration-white">
+                                sales@hypersave.io
+                            </a>
+                        </p>
+                    </div>
+                    <div className="border-t border-white/[0.08]">
+                        {FAQ.map((f) => (
+                            <details key={f.q} className="group border-b border-white/[0.08]">
+                                <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-medium text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 [&::-webkit-details-marker]:hidden">
+                                    {f.q}
+                                    <span aria-hidden className="text-xl text-zinc-500 transition-transform duration-200 group-open:rotate-45">
+                                        +
+                                    </span>
+                                </summary>
+                                <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-zinc-400">{f.a}</p>
+                            </details>
+                        ))}
+                    </div>
+                </W>
+            </section>
+
+            {/* ============================== FINAL CTA ============================== */}
+            <section className="relative overflow-hidden border-t border-white/[0.06] py-32 md:py-44">
+                <div className="line-grid-dark mask-fade-y pointer-events-none absolute inset-0" />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(45,212,191,0.22),transparent)]" />
+                <W className="relative text-center">
+                    <h2 className="text-gradient mx-auto max-w-[16ch] text-balance text-[2.8rem] font-semibold leading-[1] tracking-[-0.05em] md:text-[4.8rem]">
+                        Give every AI a memory you control.
+                    </h2>
+                    <p className="mx-auto mt-6 max-w-lg text-[17px] text-zinc-400">Start free in minutes, or let us set it up across your company.</p>
+                    <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                        <Cta href={SIGNUP} size="lg">
+                            Start for free
+                        </Cta>
+                        <Cta href={TALK} size="lg" kind="ghost">
+                            Talk to us
+                        </Cta>
+                    </div>
+                </W>
+            </section>
         </main>
-    )
-}
-
-/* ------------------------------------------------------------------ helpers */
-
-function CodeCard() {
-    return (
-        <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#0c0d10] shadow-xl">
-            <div className="flex items-center gap-2 border-b border-white/[0.06] px-5 py-3.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                <span className="ml-3 font-mono text-[11px] text-zinc-500">hypersave · api</span>
-            </div>
-            <div className="space-y-4 p-5 font-mono text-[12.5px] leading-relaxed text-zinc-300">
-                <div>
-                    <span className="text-accent-bright">POST</span> /v1/save
-                    <br />
-                    <span className="pl-3 text-zinc-500">&quot;Shipped v1 to OpenAI as lead engineer&quot;</span>
-                </div>
-                <div className="text-zinc-600">→ saved · facts extracted</div>
-                <div className="border-t border-white/[0.06] pt-4">
-                    <span className="text-accent-bright">POST</span> /v1/ask
-                    <br />
-                    <span className="pl-3 text-zinc-500">&quot;where do I work now?&quot;</span>
-                </div>
-                <div className="rounded-lg border border-white/[0.06] bg-black/40 p-4 text-zinc-200">
-                    You currently work at OpenAI as the lead engineer.
-                    <div className="mt-2 flex gap-4 text-[11px]">
-                        <span className="text-zinc-500">
-                            confidence <span className="text-accent-bright">0.9</span>
-                        </span>
-                        <span className="text-zinc-500">
-                            sources <span className="text-accent-bright">1</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
-
-function ConnectVisual() {
-    return (
-        <div className="grid items-center gap-6 rounded-3xl border border-zinc-200 bg-white p-8 md:grid-cols-[1fr_auto_1fr] md:gap-10 md:p-12">
-            {/* Sources */}
-            <div>
-                <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 md:text-left">
-                    Any data
-                </p>
-                <div className="grid grid-cols-6 gap-3 md:grid-cols-3">
-                    {SOURCES.map((s, i) => (
-                        <div
-                            key={i}
-                            className="flex aspect-square items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50"
-                        >
-                            <s.icon className={`h-5 w-5 ${s.className}`} strokeWidth={1.7} />
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {/* Center */}
-            <div className="flex items-center justify-center gap-3 md:flex-col">
-                <ArrowRight className="h-5 w-5 rotate-90 text-zinc-300 md:rotate-0" />
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-[0_8px_30px_rgba(13,148,136,0.18)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/favicon.svg" alt="Hypersave" className="h-8 w-8" />
-                </div>
-                <ArrowRight className="h-5 w-5 rotate-90 text-zinc-300 md:rotate-0" />
-            </div>
-
-            {/* Models */}
-            <div>
-                <p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 md:text-right">
-                    Any model
-                </p>
-                <div className="flex flex-col gap-3">
-                    {[
-                        { name: "OpenAI", icon: <OpenAI size={20} /> },
-                        { name: "Claude", icon: <Claude.Color size={20} /> },
-                        { name: "Gemini", icon: <Gemini.Color size={20} /> },
-                    ].map((m) => (
-                        <div
-                            key={m.name}
-                            className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3"
-                        >
-                            <span className="flex h-5 w-5 items-center justify-center">{m.icon}</span>
-                            <span className="text-sm font-medium text-zinc-700">{m.name}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
     )
 }

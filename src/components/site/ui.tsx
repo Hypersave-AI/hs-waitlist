@@ -162,8 +162,10 @@ export function Button({ href, children, variant = "primary", size = "md", arrow
     const isExternal = href.startsWith("http") || href.startsWith("mailto:")
 
     if (isExternal) {
+        // mailto: opens the mail client; a new tab would be left empty
+        const newTab = href.startsWith("http")
         return (
-            <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+            <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={classes}>
                 {content}
             </a>
         )

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         template: "%s — Hypersave",
     },
     description:
-        "One memory layer for the AI tools and agents your company uses. Each person's AI recalls only what they're allowed to see, cites its sources, and forgets on command. Hosted in the EU.",
+        "One memory layer for the AI tools and agents your company uses. Each person's AI recalls only what they're allowed to see, cites its sources, and forgets on command. Stored in the EU.",
     keywords: [
         "governed memory",
         "AI memory",
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
         siteName: "Hypersave",
         title: "Hypersave — Governed memory for AI at work",
         description:
-            "One memory for every AI at work. Permission-aware, cited, forgettable, hosted in the EU.",
+            "One memory for every AI at work. Permission-aware, cited, forgettable, stored in the EU.",
     },
     twitter: {
         card: "summary_large_image",
         title: "Hypersave — Governed memory for AI at work",
         description:
-            "One memory for every AI at work. Permission-aware, cited, forgettable, hosted in the EU.",
+            "One memory for every AI at work. Permission-aware, cited, forgettable, stored in the EU.",
         creator: "@HypersaveAI",
     },
     icons: {

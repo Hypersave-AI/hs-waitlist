@@ -108,7 +108,7 @@ export function SiteFooter() {
                         &copy; {new Date().getFullYear()} Unite Group Inc. · Hypersave is a product of Unite Group Inc.
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                        Governed memory · hosted in the EU
+                        Governed memory · stored in the EU
                     </p>
                 </div>
             </div>

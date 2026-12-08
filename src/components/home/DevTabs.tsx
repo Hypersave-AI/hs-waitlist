@@ -3,7 +3,8 @@
 import { useId, useState } from "react"
 import { cn } from "../../lib/utils"
 
-/* Snippets match the live API (save.ts "async": false; ask returns answer/confidence/sources),
+/* Snippets match the live API (save.ts "async": false; ask returns answer/confidence/sources;
+   X-Hypersave-Principals routes ask through permission-aware company recall),
    hypersave@1.5.0 (saveSync, ask(query)) and hypersave-mcp@1.0.0 (HYPERSAVE_API_KEY). */
 const TABS = {
     TypeScript: `import Hypersave from "hypersave";
@@ -20,8 +21,10 @@ const { answer, sources } = await hs.ask("What did we agree with Acme?");`,
   -H "Content-Type: application/json" \\
   -d '{ "content": "Acme renewal: 18% off list", "async": false }'
 
+# Ask as Priya: only what her principals may see is used
 curl -X POST https://api.hypersave.io/v1/ask \\
   -H "Authorization: Bearer $HYPERSAVE_API_KEY" \\
+  -H "X-Hypersave-Principals: user:priya,group:sales" \\
   -H "Content-Type: application/json" \\
   -d '{ "query": "What did we agree with Acme?" }'`,
     MCP: `{

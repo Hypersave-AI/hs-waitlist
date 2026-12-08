@@ -8,7 +8,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react"
 import { cn } from "../../lib/utils"
 
 const NAV_LINKS = [
-    { label: "Product", href: "/features" },
+    { label: "Product", href: "/#product" },
     { label: "Security", href: "/security" },
     { label: "Developers", href: "/developers" },
     { label: "Pricing", href: "/pricing" },
@@ -136,6 +136,12 @@ export function SiteNav() {
                                 className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50"
                             >
                                 Docs <ArrowUpRight className="h-4 w-4" />
+                            </a>
+                            <a
+                                href="mailto:sales@hypersave.io?subject=Hypersave%20for%20our%20company"
+                                className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-zinc-700 hover:bg-zinc-50"
+                            >
+                                Talk to us
                             </a>
                             <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-200 pt-5">
                                 <a

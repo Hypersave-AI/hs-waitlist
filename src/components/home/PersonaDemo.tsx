@@ -43,7 +43,7 @@ function answerFor(person: (typeof PEOPLE)[number]["id"], revoked: boolean): Ans
             body: (
                 <>
                     The renewal deal proposes <strong className="font-semibold text-zinc-950">18% off list</strong> for
-                    two years. You no longer have access to a Finance approval for it.
+                    two years.
                 </>
             ),
             sources: [{ system: "CRM", title: "Acme · Renewal 2027 deal" }],
@@ -88,7 +88,7 @@ export function PersonaDemo() {
                 {/* window bar */}
                 <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-2.5">
                     <span className="font-mono text-[11px] text-zinc-500">northwind · company memory</span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">
                         Illustrative example
                     </span>
                 </div>
@@ -222,7 +222,7 @@ export function PersonaDemo() {
                 {/* audit line */}
                 <div className="border-t border-zinc-200 px-5 py-2.5 font-mono text-[11px] text-zinc-400">
                     audit · ask · {person.id} · {answer.sources.length} source{answer.sources.length === 1 ? "" : "s"} cited
-                    {revoked && <span className="text-accent"> · access.revoked finance → priya</span>}
+                    {revoked && <span className="text-accent"> · after Finance access removed</span>}
                 </div>
             </div>
         </MotionConfig>

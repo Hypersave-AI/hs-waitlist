@@ -21,11 +21,11 @@ const CONTROLS = [
     },
     {
         title: "You control deletion",
-        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and the data is removed permanently.",
+        body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and it is removed from the live database; copies in encrypted backups age out within 90 days.",
     },
     {
         title: "Models under enterprise terms",
-        body: "Answers are written by Microsoft Azure OpenAI in its EU data zone. Search embeddings, and a fallback model, run on Google Vertex AI's global endpoint, so that processing may happen outside the EU. Both are under enterprise API terms that do not use customer data to train models.",
+        body: "Answers are written by Microsoft Azure OpenAI in its EU data zone. Search embeddings are created on Google Vertex AI in the US, and scanned documents and a fallback model run on Vertex AI's global endpoint, so that processing happens outside the EU. All are under enterprise API terms that do not use customer data to train models.",
     },
 ]
 

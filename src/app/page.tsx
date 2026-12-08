@@ -91,7 +91,7 @@ const STEPS = [
     {
         n: "02",
         title: "Govern",
-        body: "Set roles, retention and legal holds for your organisation, and map people to the identities your systems already use.",
+        body: "Set roles, retention and legal holds, and map people to the identities your systems already use.",
     },
     {
         n: "03",
@@ -106,7 +106,7 @@ const TRACE = [
     ["search + fusion", "facts · graph · keyword"],
     ["time check", "newest fact wins"],
     ["answer verified", "2 citations"],
-    ["audit written", "org northwind"],
+    ["audit written", "account log"],
 ]
 
 const OFFERS = [
@@ -173,12 +173,12 @@ const CONTROLS = [
     {
         icon: KeyRound,
         title: "Access",
-        body: "Organisation roles for owners, admins and viewers. API keys are stored only as hashes and can be limited to namespaces.",
+        body: "Role-based access for owners, admins, members and viewers. API keys are stored only as hashes and can be limited to namespaces.",
     },
     {
         icon: Sparkles,
         title: "Model use",
-        body: "Answers come from Azure OpenAI in its EU data zone. Embeddings use Google Vertex AI's global endpoint. Both under enterprise terms that don't train on your data.",
+        body: "Answers come from Azure OpenAI in its EU data zone. Search embeddings are created on Google Vertex AI in the US. All providers are under enterprise terms that don't train on your data.",
     },
     {
         icon: ScrollText,
@@ -192,6 +192,7 @@ const NEXT = [
     { title: "Microsoft 365, SharePoint and Teams", body: "Connectors that sync each document's permissions along with its content." },
     { title: "Google Drive", body: "The same permission sync for Google Workspace." },
     { title: "Workspace console", body: "Compare permission-correct answers side by side, review the audit log and run the forget flow." },
+    { title: "Permissions in the SDK and MCP", body: "Ask-as-a-person with permissions, in the TypeScript SDK and MCP server, not only over REST." },
     { title: "Python SDK", body: "A typed Python client on PyPI, matching the TypeScript SDK." },
     { title: "Open benchmarks", body: "A public harness for answer quality and permission leaks, with every run published." },
 ]
@@ -199,11 +200,11 @@ const NEXT = [
 const FAQ = [
     {
         q: "Won't the AI vendors build this themselves?",
-        a: "Each vendor's memory lives inside its own product, and in December 2026 the major vendors said it will stay there. Your company uses several AIs at once, so its memory, and the permissions, retention and deletion around it, has to sit outside any one of them.",
+        a: "Each vendor's memory lives inside its own product. In December 2026 a group of AI companies agreed to make files and skills portable between agents while letting memories stay private inside each one. Your company uses several AIs at once, so its memory, and the permissions, retention and deletion around it, has to sit outside any one of them.",
     },
     {
         q: "Where is our data stored and processed?",
-        a: "Everything you save is stored on AWS in Stockholm (eu-north-1). Answers are written by models in Azure OpenAI's EU data zone. Search embeddings, and a fallback model if the primary is unavailable, run on Google Vertex AI's global endpoint, so that processing may happen outside the EU. All providers are under enterprise terms that don't use your data for training.",
+        a: "Everything you save is stored on AWS in Stockholm (eu-north-1). Answers are written by models in Azure OpenAI's EU data zone. Search embeddings are created on Google Vertex AI in the US, and scanned documents and a fallback model run on Vertex AI's global endpoint, so that processing happens outside the EU. All providers are under enterprise terms that don't use your data for training.",
     },
     {
         q: "Do you train models on our data?",
@@ -212,6 +213,10 @@ const FAQ = [
     {
         q: "How is this different from a vector database or RAG?",
         a: "A vector store returns similar text. Hypersave extracts facts, tracks which one is current, filters by who is asking, cites its sources and keeps an audit trail, so you don't have to build those layers yourself.",
+    },
+    {
+        q: "What happens to data we delete?",
+        a: "A hard delete removes it from the live database straight away, and it stops appearing in answers. Copies inside our encrypted backups age out within 90 days.",
     },
     {
         q: "What does it cost?",
@@ -247,7 +252,7 @@ export default function Home() {
                             style={{ animationDelay: "120ms" }}
                         >
                             Hypersave is the memory layer your AI tools and agents share. Each person&apos;s AI recalls only
-                            what they&apos;re allowed to see, cites where every answer came from, and forgets on command.
+                            what they&apos;re allowed to see, cites its sources, and forgets on command.
                         </p>
                         <div className="hs-rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "180ms" }}>
                             <Button href={SIGNUP} size="lg" arrow>
@@ -262,7 +267,7 @@ export default function Home() {
                             style={{ animationDelay: "240ms" }}
                         >
                             <li className="flex items-center gap-2">
-                                <Globe2 className="h-4 w-4 text-accent" strokeWidth={1.7} /> Hosted in the EU
+                                <Globe2 className="h-4 w-4 text-accent" strokeWidth={1.7} /> Stored in the EU
                             </li>
                             <li className="flex items-center gap-2">
                                 <CheckCircle2 className="h-4 w-4 text-accent" strokeWidth={1.7} /> Free tier, 2M tokens a month
@@ -301,8 +306,8 @@ export default function Home() {
                         ))}
                     </div>
                     <blockquote className="mt-6 border-l-2 border-accent bg-zinc-50 px-6 py-5 text-[15px] leading-relaxed text-zinc-600">
-                        In December 2026 the major AI vendors agreed that files and skills will move between assistants.
-                        Memories won&apos;t: they stay inside each vendor&apos;s product.
+                        In December 2026 a group of AI companies signed a letter making files and skills portable between
+                        agents, while letting memories stay private inside each one.
                     </blockquote>
                 </Container>
             </Section>
@@ -359,7 +364,7 @@ export default function Home() {
                             </div>
                             <h3 className="mt-4 text-xl font-semibold text-zinc-950">Check it before you act on it.</h3>
                             <p className="mt-3 text-[15px] leading-relaxed text-zinc-500">
-                                Answers list the documents they came from, so people can verify them in a click.
+                                Answers list the documents they came from, so people can check them before acting.
                             </p>
                             <div className="mt-6 border border-zinc-200 bg-zinc-50 p-4 text-[13px] leading-relaxed text-zinc-700">
                                 Acme renews at 18% off list
@@ -417,12 +422,12 @@ export default function Home() {
                             </div>
                             <h3 className="mt-4 text-xl font-semibold text-zinc-950">A record your reviewers can read.</h3>
                             <p className="mt-3 text-[15px] leading-relaxed text-zinc-500">
-                                Reads and writes are recorded per organisation, with an export for review.
+                                Reads, writes and governance actions are recorded for your account, with an export for review.
                             </p>
                             <div className="mt-6 space-y-1 border border-zinc-200 bg-zinc-50 p-3 font-mono text-[11px] text-zinc-500">
                                 <p>ask · priya · 2 sources</p>
                                 <p>save · crm-sync · 14 items</p>
-                                <p className="text-accent">revoke · finance → priya</p>
+                                <p className="text-accent">legal_hold · acme-dispute</p>
                             </div>
                         </div>
 
@@ -434,7 +439,7 @@ export default function Home() {
                                     <h3 className="text-xl font-semibold">Stored in the EU, under terms that don&apos;t train on your data.</h3>
                                     <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-400">
                                         Your memories are stored on AWS in Stockholm. Answers are written in Azure OpenAI&apos;s EU
-                                        data zone; search embeddings are created on Google Vertex AI&apos;s global endpoint.
+                                        data zone; search embeddings are created on Google Vertex AI in the US.
                                     </p>
                                 </div>
                             </div>
@@ -508,8 +513,9 @@ export default function Home() {
                             Two calls to start. <Serif>No</Serif> permission plumbing.
                         </Heading>
                         <Lead>
-                            Save with one call, ask with another. Scoping, supersession, citations and deletion are handled for
-                            you, through the API, the TypeScript SDK or MCP.
+                            Save with one call, ask with another. Supersession, citations and deletion are handled for you.
+                            Asking as a specific person, with their permissions, is on the REST API today; the SDK and MCP
+                            server get it next.
                         </Lead>
                         <ul className="mt-8 grid gap-3 text-[14px] text-zinc-600 sm:grid-cols-2">
                             {[
@@ -547,9 +553,9 @@ export default function Home() {
                     <div className="mt-14 grid gap-px border border-zinc-200 bg-zinc-200 lg:grid-cols-3">
                         {OFFERS.map((o) => (
                             <div key={o.name} className={`flex flex-col p-8 md:p-9 ${o.featured ? "bg-zinc-950 text-white" : "bg-white"}`}>
-                                <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${o.featured ? "text-accent-bright" : "text-accent"}`}>
+                                <h3 className={`font-mono text-[11px] font-normal uppercase tracking-[0.14em] ${o.featured ? "text-accent-bright" : "text-accent"}`}>
                                     {o.name}
-                                </p>
+                                </h3>
                                 <p className={`mt-2 text-[14px] ${o.featured ? "text-zinc-400" : "text-zinc-500"}`}>{o.who}</p>
                                 <p className="mt-6 font-display text-3xl">
                                     {o.price}

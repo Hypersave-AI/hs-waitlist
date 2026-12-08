@@ -14,10 +14,11 @@ const ITEMS = [
 
 export function ConnectStrip() {
     return (
-        <div className="border-y border-zinc-200 bg-zinc-50/60">
-            <div className="mx-auto grid max-w-[1140px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+        <section aria-labelledby="works-with" className="border-y border-zinc-200 bg-zinc-50/60">
+            <h2 id="works-with" className="sr-only">Works with</h2>
+            <ul className="mx-auto grid max-w-[1140px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                 {ITEMS.map((it, i) => (
-                    <div
+                    <li
                         key={it.name}
                         className={[
                             "flex items-center gap-3 px-6 py-5 md:px-8",
@@ -32,9 +33,9 @@ export function ConnectStrip() {
                             <span className="block truncate text-[13.5px] font-medium text-zinc-900">{it.name}</span>
                             <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400">{it.via}</span>
                         </span>
-                    </div>
+                    </li>
                 ))}
-            </div>
-        </div>
+            </ul>
+        </section>
     )
 }

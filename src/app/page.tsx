@@ -173,7 +173,7 @@ export default function Home() {
                 <Container>
                     <div className="grid grid-cols-1 divide-y divide-zinc-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                         {[
-                            { v: "EU-hosted", l: "stored on AWS in Stockholm" },
+                            { v: "Stored in the EU", l: "on AWS in Stockholm" },
                             { v: "2 calls", l: "save it, then ask in plain language" },
                             { v: "Any model", l: "OpenAI, Claude, Gemini & beyond" },
                         ].map((s) => (

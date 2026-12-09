@@ -21,7 +21,7 @@ const PIPELINE = [
     { n: "06", name: "Parallel search", desc: "Facts, graph triplets, keyword and reminder lookups run concurrently." },
     { n: "07", name: "RRF fusion", desc: "Reciprocal-rank fusion merges sources with weighted priority." },
     { n: "08", name: "Context assembly", desc: "Priority-ordered evidence is composed into the synthesis prompt." },
-    { n: "09", name: "Synthesis", desc: "An Azure OpenAI model in the EU data zone writes the answer from that context." },
+    { n: "09", name: "Synthesis", desc: "An OpenAI model on Amazon Bedrock writes the answer from that context." },
     { n: "10", name: "Verification", desc: "Grounding, echo, hedge and type checks gate the answer and score it." },
 ]
 

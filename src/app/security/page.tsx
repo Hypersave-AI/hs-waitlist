@@ -24,8 +24,8 @@ const CONTROLS = [
         body: "Delete a memory, a namespace, or everything with one API call. Ask for a hard delete and the data is removed permanently.",
     },
     {
-        title: "Stored in the EU, models under enterprise terms",
-        body: "Your memory is stored in the EU. To write answers and extract facts, text is sent to OpenAI models on Amazon Bedrock (global routing), and to Google Vertex AI (US) for search embeddings, so this processing can happen outside the EU. Both run under enterprise API terms that do not use customer data to train models.",
+        title: "Stored in the EU; where models run",
+        body: "Your memory is stored on AWS in Stockholm. To answer questions and extract facts, content (including images and documents) is sent to OpenAI models on Amazon Bedrock, which routes requests to AWS regions worldwide. Google Vertex AI makes search embeddings in the US, reads scanned documents, and is the backup model. So this processing happens outside the EU. Each AI provider's enterprise terms say it does not use our API data to train its models. Request traces for debugging go to Langfuse, hosted in the EU.",
     },
 ]
 

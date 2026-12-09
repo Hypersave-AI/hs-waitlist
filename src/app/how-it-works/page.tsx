@@ -13,7 +13,7 @@ import {
 } from "../../components/site/ui"
 
 const PIPELINE = [
-    { n: "01", name: "Validate", desc: "Security check binds every query to its owner — no cross-user leakage." },
+    { n: "01", name: "Validate", desc: "Security check binds every query to the account that owns it." },
     { n: "02", name: "Profile fast-path", desc: "Broad “who am I” questions short-circuit straight to the compiled profile." },
     { n: "03", name: "Temporal fast-path", desc: "Strong time-matches (≥ 0.85) return early with the current-truth answer." },
     { n: "04", name: "Entity & graph routing", desc: "Named entities trigger multi-hop traversal across the knowledge graph." },
@@ -21,7 +21,7 @@ const PIPELINE = [
     { n: "06", name: "Parallel search", desc: "Facts, graph triplets, keyword and reminder lookups run concurrently." },
     { n: "07", name: "RRF fusion", desc: "Reciprocal-rank fusion merges sources with weighted priority." },
     { n: "08", name: "Context assembly", desc: "Priority-ordered evidence is composed into the synthesis prompt." },
-    { n: "09", name: "Synthesis", desc: "An OpenAI model on Amazon Bedrock writes the answer from that context." },
+    { n: "09", name: "Synthesis", desc: "An OpenAI model on Amazon Bedrock (routed across AWS regions) writes the answer from that context." },
     { n: "10", name: "Verification", desc: "Grounding, echo, hedge and type checks gate the answer and score it." },
 ]
 

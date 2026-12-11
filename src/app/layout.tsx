@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         "RAG alternative",
         "Hypersave",
     ],
-    authors: [{ name: "Unite Group Inc." }],
+    authors: [{ name: "Nuro AI Labs Limited" }],
     openGraph: {
         type: "website",
         url: "https://hypersave.io",

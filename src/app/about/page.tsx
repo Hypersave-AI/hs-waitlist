@@ -29,7 +29,7 @@ export default function AboutPage() {
                 <div className="hairline-grid mask-fade-b pointer-events-none absolute inset-0 opacity-70" />
                 <Container className="relative">
                     <Reveal>
-                        <Pill>About · Unite Group Inc.</Pill>
+                        <Pill>About · Nuro AI Labs Limited</Pill>
                     </Reveal>
                     <Reveal delay={0.06}>
                         <h1 className="mt-6 max-w-4xl font-display text-[2.75rem] leading-[1.04] text-zinc-950 md:text-7xl">
@@ -38,7 +38,7 @@ export default function AboutPage() {
                     </Reveal>
                     <Reveal delay={0.12}>
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-500">
-                            Unite Group Inc. is the company behind Hypersave. We believe persistent
+                            Nuro AI Labs Limited is the company behind Hypersave. We believe persistent
                             memory, self-reflection and per-agent cognition are the bottom-up route to
                             general intelligence — and that the path runs through the individual.
                         </p>

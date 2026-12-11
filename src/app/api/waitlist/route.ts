@@ -135,7 +135,7 @@ export async function POST(req: Request) {
                         <hr style="border: none; border-top: 1px solid #eee; margin-bottom: 24px;" />
                         
                         <p style="color: #bbb; font-size: 10px; text-align: center; text-transform: uppercase; letter-spacing: 0.2em;">
-                            © ${new Date().getFullYear()} Unite Group Inc. • SAVE EVERYTHING. FIND ANYTHING.
+                            © ${new Date().getFullYear()} Nuro AI Labs Limited • SAVE EVERYTHING. FIND ANYTHING.
                         </p>
                     </div>
                 </body>

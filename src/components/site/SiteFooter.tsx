@@ -105,7 +105,7 @@ export function SiteFooter() {
 
                 <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-zinc-200 pt-8 md:flex-row md:items-center">
                     <p className="text-xs text-zinc-500">
-                        &copy; {new Date().getFullYear()} Unite Group Inc. · Hypersave is a product of Unite Group Inc.
+                        &copy; {new Date().getFullYear()} Nuro AI Labs Limited · Company no. 16079959
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
                         Your memory · every model
